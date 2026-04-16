@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nbula — Conecta con una mejor forma de decisiones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --bg:           #ffffff;
+      --bg-alt:       #f7f5ff;
+      --bg-deep:      #ede9ff;
+      --card:         #ffffff;
+      --border:       #e8e3f4;
+      --ink:          #150d35;
+      --muted:        #7b7592;
+      --purple:       #6e45ff;
+      --purple-200:   #5535d4;
+      --purple-100:   #ede9ff;
+      --purple-soft:  rgba(110,69,255,.08);
+      --green:        #059669;
+      --green-soft:   rgba(5,150,105,.1);
+      --fs-xs:  .75rem;
+      --fs-sm:  .875rem;
+      --fs-md:  1rem;
+      --fs-lg:  1.25rem;
+      --fs-xl:  1.5rem;
+      --fs-2xl: 2rem;
+      --fs-3xl: 2.75rem;
+      --fs-4xl: 4rem;
+      --radius-sm: .5rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --radius-pill: 999px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: var(--fs-md);
+      line-height: 1.6;
+      letter-spacing: .3px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Utilities ── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 2rem;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border: 1px solid rgba(110,69,255,.25);
+      background: rgba(110,69,255,.06);
+      color: var(--purple);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: var(--radius-pill);
+    }
+    .tag-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 6px rgba(110,69,255,.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(1.4); }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: .3px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--purple);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(110,69,255,.28);
+    }
+    .btn-primary:hover {
+      background: var(--purple-200);
+      box-shadow: 0 6px 28px rgba(110,69,255,.38);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(110,69,255,.35);
+      background: rgba(110,69,255,.05);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+    .section-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: .75rem;
+    }
+
+    /* ── Glow helpers (muy suaves en fondo claro) ── */
+    .glow-purple {
+      background: radial-gradient(ellipse 600px 300px at 50% 100%, rgba(110,69,255,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .glow-green {
+      background: radial-gradient(ellipse 400px 200px at 50% 100%, rgba(5,150,105,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════
+       NAV
+    ══════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 20px rgba(110,69,255,.06);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .nav__logo img {
+      height: 88px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav__links a {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav__links a:hover { color: var(--ink); }
+    .nav__social {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .nav__social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--muted);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav__social a:hover {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .nav__social svg { width: 16px; height: 16px; }
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--ink);
+      border-radius: 1px;
+      transition: var(--transition);
+    }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9rem 0 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(110,69,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110,69,255,.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+    }
+    .hero__glow-top {
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse at center, rgba(110,69,255,.06) 0%, transparent 65%);
+    }
+    .hero__glow-bottom {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 300px;
+      background: radial-gradient(ellipse at center bottom, rgba(110,69,255,.04) 0%, transparent 70%);
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding-bottom: 4rem;
+      margin-inline: auto;
+      text-align: center;
+    }
+    .hero__badge {
+      margin-bottom: 1.5rem;
+    }
+    .hero__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--purple);
+    }
+    .hero__subtitle {
+      font-size: var(--fs-lg);
+      color: var(--muted);
+      max-width: 520px;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero__arrow {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════
+       IMPACT CARDS
+    ══════════════════════════════════ */
+    .impact { background: var(--bg-alt); }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .impact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      box-shadow: 0 2px 8px rgba(110,69,255,.04);
+    }
+    .impact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(110,69,255,.25);
+      box-shadow: 0 12px 40px rgba(110,69,255,.1);
+    }
+    .impact-icon {
+      width: 42px; height: 42px;
+      border-radius: .85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .impact-icon svg { width: 20px; height: 20px; }
+    .impact-metric {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+    .impact-metric.green { color: var(--green); }
+    .impact-metric.purple { color: var(--purple); }
+    .impact-metric.white { color: var(--ink); }
+    .impact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: .2rem .6rem;
+      border-radius: var(--radius-pill);
+      width: fit-content;
+    }
+    .badge-green { background: rgba(5,150,105,.1); color: var(--green); }
+    .badge-purple { background: rgba(110,69,255,.1); color: var(--purple); }
+    .impact-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .impact-desc {
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .impact-note {
+      text-align: center;
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .impact-note span { color: var(--purple); font-weight: 500; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .impact-card.animate {
+      animation: slideUp .5s ease both;
+    }
+    .impact-card:nth-child(1) { animation-delay: .05s; }
+    .impact-card:nth-child(2) { animation-delay: .12s; }
+    .impact-card:nth-child(3) { animation-delay: .19s; }
+    .impact-card:nth-child(4) { animation-delay: .26s; }
+    .impact-card:nth-child(5) { animation-delay: .33s; }
+    .impact-card:nth-child(6) { animation-delay: .40s; }
+    .impact-card:nth-child(7) { animation-delay: .47s; }
+    .impact-card:nth-child(8) { animation-delay: .54s; }
+
+    /* ══════════════════════════════════
+       LOGOS STRIP
+    ══════════════════════════════════ */
+    .logos {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .logos__label {
+      text-align: center;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .logos__track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .logo-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      opacity: .35;
+      transition: opacity var(--transition);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .logo-item:hover { opacity: .7; }
+    .logo-icon {
+      width: 22px; height: 22px;
+      border-radius: 5px;
+      background: var(--muted);
+    }
+
+    /* ══════════════════════════════════
+       SECTION SHARED
+    ══════════════════════════════════ */
+    section { padding: 6rem 0; }
+    .section-head {
+      text-align: center;
+      max-width: 580px;
+      margin-inline: auto;
+      margin-bottom: 4rem;
+    }
+    .section-head h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: .75rem;
+      color: var(--ink);
+    }
+    .section-head h2 em { font-style: italic; color: var(--purple); }
+    .section-head p {
+      color: var(--muted);
+      font-size: var(--fs-lg);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════
+       FEATURES GRID
+    ══════════════════════════════════ */
+    .features { background: var(--bg); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(110,69,255,.04);
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .feature-card:hover { border-color: rgba(110,69,255,.25); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(110,69,255,.1); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--purple-soft);
+      border: 1px solid rgba(110,69,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature-card h3 {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      margin-bottom: .5rem;
+      color: var(--ink);
+    }
+    .feature-card p { color: var(--muted); font-size: var(--fs-sm); line-height: 1.65; }
+
+    /* ══════════════════════════════════
+       FEATURE HIGHLIGHT (2-col)
+    ══════════════════════════════════ */
+    .highlight { background: var(--bg-alt); }
+    .highlight-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .highlight-inner.reverse { direction: rtl; }
+    .highlight-inner.reverse > * { direction: ltr; }
+    .highlight-text { }
+    .highlight-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+    .highlight-text h2 em { font-style: italic; color: var(--green); }
+    .highlight-text p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .highlight-list { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+    .highlight-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+    .check {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 1px solid rgba(5,150,105,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .check svg { width: 10px; height: 10px; color: var(--green); }
+
+    /* Mockup visual — mantiene fondo oscuro como pantalla de producto */
+    .highlight-visual {
+      background: #0d0928;
+      border: 1px solid rgba(110,69,255,.2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(21,13,53,.15), 0 0 0 1px rgba(110,69,255,.08);
+    }
+    .highlight-visual-top {
+      background: rgba(110,69,255,.1);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(255,255,255,.45);
+    }
+    .dot-sm {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+    }
+    .highlight-visual-body { padding: 1.5rem; }
+
+    /* Mini analytics widget */
+    .mini-analytics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .mini-stat {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1rem;
+    }
+    .mini-stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .mini-stat-num.acc { color: #3dfd98; }
+    .mini-stat-label { font-size: .65rem; color: rgba(255,255,255,.4); }
+    .mini-bar-chart { margin-top: 1.25rem; }
+    .mini-bar-label { font-size: .6rem; color: rgba(255,255,255,.4); margin-bottom: .6rem; }
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+    }
+    .mini-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: rgba(110,69,255,.25);
+      transition: var(--transition);
+    }
+    .mini-bar.accent { background: var(--purple); }
+    .mini-bar:hover { background: var(--purple); }
+
+    /* Workflow visual */
+    .workflow { padding: .5rem 0; }
+    .workflow-step {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .65rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .workflow-step:last-child { border-bottom: none; }
+    .workflow-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(110,69,255,.2);
+      border: 1px solid rgba(110,69,255,.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      font-weight: 700;
+      color: #a78bfa;
+      flex-shrink: 0;
+    }
+    .workflow-text { font-size: .7rem; color: rgba(255,255,255,.5); }
+    .workflow-text strong { color: rgba(255,255,255,.85); font-weight: 500; }
+    .workflow-status {
+      margin-left: auto;
+      font-size: .55rem;
+      padding: .15rem .45rem;
+      border-radius: var(--radius-pill);
+    }
+    .workflow-status.done { background: rgba(61,253,152,.15); color: #3dfd98; }
+    .workflow-status.pending { background: rgba(255,255,255,.06); color: rgba(255,255,255,.35); }
+    .workflow-status.running {
+      background: rgba(110,69,255,.2);
+      color: #a78bfa;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .5; }
+    }
+
+    /* ══════════════════════════════════
+       PRICING
+    ══════════════════════════════════ */
+    .pricing { background: var(--bg-alt); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      box-shadow: 0 2px 12px rgba(110,69,255,.05);
+    }
+    .pricing-card.featured {
+      background: linear-gradient(160deg, rgba(110,69,255,.07), rgba(110,69,255,.02));
+      border-color: rgba(110,69,255,.3);
+      box-shadow: 0 8px 40px rgba(110,69,255,.12);
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(110,69,255,.12); }
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: #ffffff;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .2rem .75rem;
+      border-radius: var(--radius-pill);
+    }
+    .pricing-plan {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .pricing-card.featured .pricing-plan { color: var(--purple); }
+    .pricing-price {
+      display: flex;
+      align-items: baseline;
+      gap: .25rem;
+      margin-bottom: .25rem;
+    }
+    .pricing-currency { font-size: 1.1rem; color: var(--muted); }
+    .pricing-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .pricing-period { font-size: var(--fs-sm); color: var(--muted); }
+    .pricing-desc { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 1.75rem; }
+    .pricing-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+    .pricing-features { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+    .pricing-feature .check { flex-shrink: 0; }
+    .pricing-feature.highlight-f { color: var(--ink); }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* ══════════════════════════════════
+       TESTIMONIAL
+    ══════════════════════════════════ */
+    .testimonials { background: var(--bg); }
+    .testimonial-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .testimonial-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -.5px;
+      margin-bottom: 1.75rem;
+      color: var(--ink);
+    }
+    .testimonial-quote::before {
+      content: '"';
+      display: block;
+      font-size: 4rem;
+      color: var(--purple);
+      line-height: .8;
+      margin-bottom: .5rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(110,69,255,.2);
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .testimonial-name { font-weight: 600; font-size: var(--fs-sm); color: var(--ink); }
+    .testimonial-role { font-size: var(--fs-xs); color: var(--muted); margin-top: .1rem; }
+    .testimonial-visual-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(110,69,255,.05);
+    }
+    .testimonial-card-top {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .tc-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6e45ff, #059669);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tc-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+    .tc-company { font-size: var(--fs-xs); color: var(--muted); }
+    .tc-stars { color: #f59e0b; font-size: .8rem; margin-left: auto; }
+    .tc-text { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+
+    /* ══════════════════════════════════
+       STATS
+    ══════════════════════════════════ */
+    .stats { background: var(--bg-alt); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item { padding: 2rem 1rem; }
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .stat-number.purple { color: var(--purple); }
+    .stat-number.green  { color: var(--green); }
+    .stat-number.white  { color: var(--ink); }
+    .stat-label { font-size: var(--fs-sm); color: var(--muted); }
+    .stats-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin-bottom: 4rem;
+    }
+
+    /* ══════════════════════════════════
+       CTA BANNER
+    ══════════════════════════════════ */
+    .cta-banner { padding: 4rem 0 6rem; background: var(--bg); }
+    .cta-inner {
+      background: linear-gradient(135deg, rgba(110,69,255,.07) 0%, rgba(110,69,255,.03) 50%, rgba(5,150,105,.03) 100%);
+      border: 1px solid rgba(110,69,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(110,69,255,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      position: relative;
+      color: var(--ink);
+    }
+    .cta-inner h2 em { font-style: italic; color: var(--green); }
+    .cta-inner p {
+      color: var(--muted);
+      font-size: var(--fs-lg);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    .footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+    }
+    .footer-simple {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+      align-items: start;
+    }
+    .footer-simple-brand p {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+      margin-top: .75rem;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+    .footer-simple-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    /* legacy compat */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+      margin-top: .75rem;
+      max-width: 240px;
+      line-height: 1.7;
+    }
+    @media (max-width: 768px) {
+      .footer-simple { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-simple-links { grid-template-columns: 1fr 1fr; }
+    }
+    .footer-social {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .social-btn svg { width: 15px; height: 15px; }
+    .footer-col h4 {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .65rem; }
+    .footer-col a {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p { font-size: var(--fs-xs); color: var(--muted); }
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-bottom-links a { font-size: var(--fs-xs); color: var(--muted); }
+    .footer-bottom-links a:hover { color: var(--ink); }
+
+    /* ══════════════════════════════════
+       SCROLL ANIMATIONS
+    ══════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      :root { --fs-4xl: 2.5rem; }
+      .nav__links, .nav__cta .btn-outline { display: none; }
+      .nav__hamburger { display: flex; }
+      .features-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .highlight-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .highlight-inner.reverse { direction: ltr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .testimonial-wrap { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .cta-inner { padding: 3rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding-top: 7rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">
+          <img src="logo.png" alt="Nbula" />
+        </a>
+        <ul class="nav__links">
+          <li><a href="#features">Producto</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#pricing">Precios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav__social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:" aria-label="Correo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          </a>
+        </div>
+        <button class="nav__hamburger" aria-label="Menu" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__grid"></div>
+      <div class="hero__glow-top"></div>
+      <div class="hero__glow-bottom"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="tag">
+            <span class="tag-dot"></span>
+            Ahora con IA Generativa
+          </span>
+        </div>
+
+        <h1 class="hero__title">
+          Más clientes.<br/>
+          Más ingresos.<br/>
+          <em>Menos trabajo.</em>
+        </h1>
+
+        <p class="hero__subtitle">
+          Diseñamos tu presencia online y automatizamos tu negocio para que funcione por ti 24/7.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#" class="btn btn-primary">
+            Empezar gratis
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="btn btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polygon points="10,8 16,12 10,16"/></svg>
+            Ver demo
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+<!-- ── IMPACT CARDS ── -->
+  <!-- ── FEATURES (moved before impact) ── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Capacidades</div>
+        <h2>Todo lo que necesitas para <em>conseguir más clientes</em></h2>
+        <p>Sistemas diseñados para atraer clientes, convertir visitas en contactos y automatizar tu negocio desde el primer día.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>Tu web, lista para vender</h3>
+          <p>Diseñamos páginas web profesionales que transmiten confianza, atraen clientes y funcionan perfectamente en cualquier dispositivo.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>Chatbot que trabaja por ti</h3>
+          <p>Responde preguntas, gestiona citas y captura contactos de forma automática, las 24 horas del día, sin que tengas que estar pendiente.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Captación de clientes continua</h3>
+          <p>Convertimos cada visita en una oportunidad. Formularios, llamadas a la acción y flujos de contacto diseñados para generar leads de calidad.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            </svg>
+          </div>
+          <h3>Automatización de procesos</h3>
+          <p>Elimina las tareas manuales y repetitivas. Confirmaciones, recordatorios, seguimientos y notificaciones ocurren solos, sin esfuerzo de tu parte.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3>Visibilidad en Google</h3>
+          <p>Tu negocio aparece cuando alguien busca lo que ofreces. Optimizamos tu presencia online para que te encuentren antes que a la competencia.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Resultados que puedes medir</h3>
+          <p>Accede a un panel con las métricas clave de tu negocio: visitas, contactos recibidos, conversaciones e ingresos generados, todo en un solo vistazo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IMPACT ── -->
+  <section class="impact" id="resultados">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Resultados reales</div>
+        <h2>Lo que cambia en tu negocio <em>desde el primer mes</em></h2>
+        <p>Métricas reales de negocios locales como el tuyo. Sin tecnicismos, solo resultados.</p>
+      </div>
+
+      <div class="impact-grid">
+
+        <!-- Card 1 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(61,253,152,.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3dfd98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-green">↑ Crecimiento</div>
+          <div class="impact-metric green">+30%</div>
+          <div class="impact-title">Más clientes nuevos cada mes</div>
+          <div class="impact-desc">Tu negocio capta más contactos de forma constante y predecible, sin depender del boca a boca.</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(110,69,255,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-purple">↑ Captación</div>
+          <div class="impact-metric purple">+25</div>
+          <div class="impact-title">Leads cualificados al mes</div>
+          <div class="impact-desc">Personas interesadas en tu servicio que contactan directamente, listas para convertirse en clientes.</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(61,253,152,.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3dfd98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-green">↑ Ingresos</div>
+          <div class="impact-metric green">+20%</div>
+          <div class="impact-title">Incremento en facturación</div>
+          <div class="impact-desc">Más visibilidad y un proceso de venta más fluido se traduce directamente en más ingresos cada mes.</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(110,69,255,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-purple">↓ Ahorro</div>
+          <div class="impact-metric purple">-40%</div>
+          <div class="impact-title">Menos tiempo en atención</div>
+          <div class="impact-desc">Las consultas repetitivas y citas se gestionan solas. Tú te centras en lo que realmente importa.</div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(61,253,152,.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3dfd98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-green">↑ Disponibilidad</div>
+          <div class="impact-metric green">24/7</div>
+          <div class="impact-title">Atención sin interrupciones</div>
+          <div class="impact-desc">Tu negocio responde y capta clientes a las 3 de la mañana si hace falta. Nunca más una oportunidad perdida.</div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(110,69,255,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-purple">↑ Reputación</div>
+          <div class="impact-metric purple">+2×</div>
+          <div class="impact-title">Más reseñas en Google</div>
+          <div class="impact-desc">Más visibilidad online se traduce en más reseñas positivas. Tu reputación crece en piloto automático.</div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(61,253,152,.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3dfd98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-green">↑ Conversión</div>
+          <div class="impact-metric green">3.8%</div>
+          <div class="impact-title">Tasa de conversión media</div>
+          <div class="impact-desc">El doble que la media del sector. Cada visita tiene muchas más probabilidades de convertirse en cliente.</div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(110,69,255,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a990ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="impact-badge badge-purple">↑ Visibilidad</div>
+          <div class="impact-metric purple">+156%</div>
+          <div class="impact-title">Más visitas desde Google</div>
+          <div class="impact-desc">Aparecer en los primeros resultados de búsqueda multiplica el número de personas que descubren tu negocio.</div>
+        </div>
+
+      </div>
+
+      <p class="impact-note">
+        <span>* Resultados estimados</span> basados en negocios similares durante los primeros 3–6 meses. Los resultados individuales pueden variar.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── HIGHLIGHT 1 ── -->
+  <section class="highlight">
+    <div class="container">
+      <div class="highlight-inner reveal">
+        <div class="highlight-text">
+          <div class="section-label">Panel de control</div>
+          <h2>Controla los clientes que<br/>llegan a tu <em>negocio</em></h2>
+          <p>Accede a un panel claro donde puedes ver cuántos contactos estás recibiendo, de dónde vienen y cómo crece tu negocio cada mes.</p>
+          <ul class="highlight-list">
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Cuántas visitas recibe tu web y de dónde llegan
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Cuántos clientes nuevos contactaron este mes
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Ingresos estimados generados por tu presencia online
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Todo actualizado en tiempo real, sin tecnicismos
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary">Ver ejemplo de panel</a>
+        </div>
+        <div class="highlight-visual">
+          <div class="highlight-visual-top">
+            <div class="dot-sm"></div>
+            <div class="dot-sm"></div>
+            <div class="dot-sm"></div>
+            <span style="font-size:.65rem;color:var(--muted);margin-left:.5rem;">Panel de negocio · Junio 2025</span>
+          </div>
+          <div class="highlight-visual-body" style="padding:0;overflow:hidden;">
+
+            <!-- Dashboard mockup -->
+            <div style="display:flex;height:100%;font-size:.6rem;">
+
+              <!-- Sidebar -->
+              <div style="width:52px;background:rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.06);padding:10px 6px;display:flex;flex-direction:column;gap:8px;align-items:center;">
+                <div style="width:22px;height:22px;background:var(--purple);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg>
+                </div>
+                <div style="width:28px;height:1px;background:rgba(255,255,255,.07);margin:2px 0;"></div>
+                <div style="width:22px;height:22px;background:rgba(110,69,255,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6e45ff" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </div>
+                <div style="width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div style="width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+              </div>
+
+              <!-- Main content -->
+              <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;">
+
+                <!-- Top bar -->
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="color:rgba(255,255,255,.8);font-weight:600;font-size:.65rem;">Resumen del negocio</span>
+                  <span style="background:rgba(110,69,255,.2);color:#a78bfa;padding:2px 6px;border-radius:4px;font-size:.55rem;">Junio 2025</span>
+                </div>
+
+                <!-- KPI row -->
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+                  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 7px;">
+                    <div style="color:rgba(255,255,255,.4);font-size:.5rem;margin-bottom:2px;">Clientes nuevos</div>
+                    <div style="color:#fff;font-size:.85rem;font-weight:700;line-height:1;">47</div>
+                    <div style="color:#3dfd98;font-size:.48rem;margin-top:2px;">↑ 32% vs mes ant.</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 7px;">
+                    <div style="color:rgba(255,255,255,.4);font-size:.5rem;margin-bottom:2px;">Ingresos est.</div>
+                    <div style="color:#fff;font-size:.75rem;font-weight:700;line-height:1;">€8.240</div>
+                    <div style="color:#3dfd98;font-size:.48rem;margin-top:2px;">↑ 18% vs mes ant.</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 7px;">
+                    <div style="color:rgba(255,255,255,.4);font-size:.5rem;margin-bottom:2px;">ROI inversión</div>
+                    <div style="color:#3dfd98;font-size:.85rem;font-weight:700;line-height:1;">680%</div>
+                    <div style="color:rgba(255,255,255,.35);font-size:.48rem;margin-top:2px;">€1 → €7,80</div>
+                  </div>
+                </div>
+
+                <!-- Mini line chart -->
+                <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px;">
+                  <div style="color:rgba(255,255,255,.5);font-size:.5rem;margin-bottom:5px;">Visitas mensuales</div>
+                  <svg viewBox="0 0 200 50" style="width:100%;height:38px;" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="dg2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6e45ff" stop-opacity=".35"/>
+                        <stop offset="100%" stop-color="#6e45ff" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,45 L33,38 L66,28 L100,18 L133,8 L166,3 L200,1 L200,50 L0,50 Z" fill="url(#dg2)"/>
+                    <polyline points="0,45 33,38 66,28 100,18 133,8 166,3 200,1" fill="none" stroke="#6e45ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="200" cy="1" r="2.5" fill="#6e45ff"/>
+                  </svg>
+                  <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.25);font-size:.45rem;margin-top:2px;">
+                    <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span>
+                  </div>
+                </div>
+
+                <!-- Source breakdown -->
+                <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px;">
+                  <div style="color:rgba(255,255,255,.5);font-size:.5rem;margin-bottom:5px;">Origen de visitas</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-size:.48rem;margin-bottom:1px;"><span>Google</span><span>67%</span></div>
+                      <div style="height:4px;background:rgba(255,255,255,.07);border-radius:2px;"><div style="width:67%;height:100%;background:#6e45ff;border-radius:2px;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-size:.48rem;margin-bottom:1px;"><span>Redes sociales</span><span>19%</span></div>
+                      <div style="height:4px;background:rgba(255,255,255,.07);border-radius:2px;"><div style="width:19%;height:100%;background:#a78bfa;border-radius:2px;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-size:.48rem;margin-bottom:1px;"><span>Directo</span><span>14%</span></div>
+                      <div style="height:4px;background:rgba(255,255,255,.07);border-radius:2px;"><div style="width:14%;height:100%;background:rgba(255,255,255,.25);border-radius:2px;"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent contacts -->
+                <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px;flex:1;">
+                  <div style="color:rgba(255,255,255,.5);font-size:.5rem;margin-bottom:5px;">Últimos contactos</div>
+                  <div style="display:flex;flex-direction:column;gap:4px;">
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <div style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#6e45ff,#3dfd98);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.45rem;color:#fff;font-weight:700;">M</div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="color:rgba(255,255,255,.75);font-size:.52rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">María G. · Formulario</div>
+                        <div style="color:rgba(255,255,255,.3);font-size:.45rem;">hace 8 min</div>
+                      </div>
+                      <div style="background:rgba(61,253,152,.15);color:#3dfd98;font-size:.42rem;padding:1px 4px;border-radius:3px;white-space:nowrap;">Nuevo</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <div style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6e45ff);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.45rem;color:#fff;font-weight:700;">C</div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="color:rgba(255,255,255,.75);font-size:.52rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Carlos M. · WhatsApp</div>
+                        <div style="color:rgba(255,255,255,.3);font-size:.45rem;">hace 34 min</div>
+                      </div>
+                      <div style="background:rgba(110,69,255,.2);color:#a78bfa;font-size:.42rem;padding:1px 4px;border-radius:3px;white-space:nowrap;">Visto</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <div style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.45rem;color:#fff;font-weight:700;">A</div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="color:rgba(255,255,255,.75);font-size:.52rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ana P. · Email</div>
+                        <div style="color:rgba(255,255,255,.3);font-size:.45rem;">hace 1h</div>
+                      </div>
+                      <div style="background:rgba(110,69,255,.2);color:#a78bfa;font-size:.42rem;padding:1px 4px;border-radius:3px;white-space:nowrap;">Visto</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HIGHLIGHT 2 ── -->
+  <section class="highlight">
+    <div class="container">
+      <div class="highlight-inner reverse reveal">
+        <div class="highlight-text">
+          <div class="section-label">Automatización</div>
+          <h2>Flujos de trabajo que<br/><em>actúan</em> por ti</h2>
+          <p>Conecta tus análisis con acciones concretas. Cuando Nbula detecta una oportunidad o un riesgo, puede activar flujos automáticos directamente en tus herramientas existentes.</p>
+          <ul class="highlight-list">
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Triggers basados en condiciones de datos
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Integración nativa con Slack, HubSpot, Salesforce
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Webhooks y API REST para sistemas propios
+            </li>
+            <li>
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Historial y auditoría completa de acciones
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary">Explorar integraciones</a>
+        </div>
+        <div class="highlight-visual">
+          <div class="highlight-visual-top">
+            <div class="dot-sm"></div>
+            <div class="dot-sm"></div>
+            <div class="dot-sm"></div>
+            <span style="font-size:.65rem;color:var(--muted);margin-left:.5rem;">Centro de automatizaciones</span>
+          </div>
+          <div class="highlight-visual-body">
+            <div class="workflow">
+              <div class="workflow-step">
+                <div class="workflow-num">1</div>
+                <div class="workflow-text"><strong>Datos recibidos</strong> — Salesforce CRM sincronizado</div>
+                <span class="workflow-status done">Hecho</span>
+              </div>
+              <div class="workflow-step">
+                <div class="workflow-num">2</div>
+                <div class="workflow-text"><strong>Análisis IA</strong> — Clasificación de leads por probabilidad</div>
+                <span class="workflow-status done">Hecho</span>
+              </div>
+              <div class="workflow-step">
+                <div class="workflow-num">3</div>
+                <div class="workflow-text"><strong>Segmentación</strong> — Leads de alto potencial identificados</div>
+                <span class="workflow-status running">Ejecutando</span>
+              </div>
+              <div class="workflow-step">
+                <div class="workflow-num">4</div>
+                <div class="workflow-text"><strong>Notificación Slack</strong> — Alerta al equipo de ventas</div>
+                <span class="workflow-status pending">Pendiente</span>
+              </div>
+              <div class="workflow-step">
+                <div class="workflow-num">5</div>
+                <div class="workflow-text"><strong>Reporte generado</strong> — Enviado por email automático</div>
+                <span class="workflow-status pending">Pendiente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Precios</div>
+        <h2>Elige el plan que<br/><em>mejor se adapta</em></h2>
+        <p>Sin letra pequeña, sin permanencia. Pagas una vez y tu negocio empieza a trabajar por ti.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Básico -->
+        <div class="pricing-card reveal reveal-delay-1">
+          <div class="pricing-plan">Básico</div>
+          <div class="pricing-price">
+            <span class="pricing-amount">395</span>
+            <span class="pricing-currency">€</span>
+            <span class="pricing-period">/pago único</span>
+          </div>
+          <p class="pricing-desc">Todo lo que necesitas para empezar a tener presencia online y recibir clientes.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Landing page profesional
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Diseño adaptado a móvil y ordenador
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Formulario de contacto + botón WhatsApp
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Optimizada para aparecer en Google
+            </li>
+            <li class="pricing-feature" style="opacity:.4;">
+              <span class="check" style="opacity:.3;"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+              Captación automática de clientes
+            </li>
+            <li class="pricing-feature" style="opacity:.4;">
+              <span class="check" style="opacity:.3;"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+              Atención automática 24/7
+            </li>
+          </ul>
+          <a href="#" class="btn btn-ghost btn-full">Quiero empezar</a>
+        </div>
+
+        <!-- Profesional (featured) -->
+        <div class="pricing-card featured reveal reveal-delay-2">
+          <div class="pricing-badge">Más recomendado</div>
+          <div class="pricing-plan">Profesional</div>
+          <div class="pricing-price">
+            <span class="pricing-amount">595</span>
+            <span class="pricing-currency">€</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;margin-bottom:2px;">
+            <span style="color:var(--muted);font-size:.8rem;">+ 180€/mes</span>
+            <span style="background:rgba(5,150,105,.1);color:#059669;font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.02em;">1er mes incluido</span>
+          </div>
+          <p class="pricing-desc">Tu negocio capta y atiende clientes solo, incluso cuando tú no estás disponible.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Todo lo del plan Básico incluido
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Sistema de captación de leads activo
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Respuestas automáticas a consultas frecuentes
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Atención básica a clientes las 24 horas
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Web optimizada para convertir visitas en clientes
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Revisión mensual
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Informe mensual
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Soporte por email en 48h
+            </li>
+            <li class="pricing-feature highlight-f">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Hasta 2 cambios menores al mes
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-full">Quiero más clientes</a>
+        </div>
+
+        <!-- A medida -->
+        <div class="pricing-card reveal reveal-delay-3">
+          <div class="pricing-plan">A medida</div>
+          <div class="pricing-price">
+            <span class="pricing-amount" style="font-size:2.5rem;letter-spacing:-1px;">A medida</span>
+          </div>
+          <p class="pricing-desc">Para negocios que quieren crecer sin límites y automatizar al máximo.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Todo lo del plan Profesional incluido
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Automatizaciones avanzadas a tu medida
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Gestión y seguimiento de clientes
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Soluciones diseñadas para tu negocio
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Soporte prioritario continuo
+            </li>
+            <li class="pricing-feature">
+              <span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+              Consultoría y acompañamiento incluidos
+            </li>
+          </ul>
+          <a href="#" class="btn btn-ghost btn-full">Hablemos de tu proyecto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-divider"></div>
+      <div class="stats-grid">
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number purple" data-target="12000">0</div>
+          <div class="stat-label">Equipos usando Nbula</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number green" data-target="98">0</div>
+          <div class="stat-label">% de satisfacción NPS</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number white">2.4B</div>
+          <div class="stat-label">Filas procesadas al mes</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.4s">
+          <div class="stat-number purple">150+</div>
+          <div class="stat-label">Integraciones disponibles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Testimonios</div>
+        <h2>Líderes que confían<br/>en <em>Nbula</em></h2>
+      </div>
+      <div class="testimonial-wrap reveal">
+        <div>
+          <blockquote class="testimonial-quote">
+            Nbula nos permitió reducir el tiempo de análisis de semanas a horas. Ahora podemos reaccionar al mercado en tiempo real, algo que antes era impensable.
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AM</div>
+            <div>
+              <div class="testimonial-name">Ana Martínez</div>
+              <div class="testimonial-role">Chief Data Officer · Grupo Inditex</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-visual-col">
+          <div class="testimonial-card">
+            <div class="testimonial-card-top">
+              <div class="tc-avatar">JR</div>
+              <div>
+                <div class="tc-name">Javier Ruiz</div>
+                <div class="tc-company">VP Analytics · Telefónica</div>
+              </div>
+              <div class="tc-stars">★★★★★</div>
+            </div>
+            <p class="tc-text">"La integración con nuestro data warehouse fue increíblemente sencilla. En menos de una semana teníamos el dashboard ejecutivo en producción."</p>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card-top">
+              <div class="tc-avatar" style="background:linear-gradient(135deg,#3dfd98,#6e45ff);">LC</div>
+              <div>
+                <div class="tc-name">Laura Conesa</div>
+                <div class="tc-company">Head of Growth · Glovo</div>
+              </div>
+              <div class="tc-stars">★★★★★</div>
+            </div>
+            <p class="tc-text">"Las predicciones de churn nos han ahorrado millones. El modelo aprende solo y mejora cada mes. No podríamos vivir sin Nbula."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner" id="contacto">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>Tu negocio merece una web<br/>que trabaje <em>por ti</em></h2>
+        <p>Diseño profesional, automatizaciones y captación de clientes desde el primer día. Sin complicaciones.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary" style="font-size:1rem;padding:.85rem 2rem;">Hablar con un experto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-simple">
+        <div class="footer-simple-brand">
+          <a href="#">
+            <img src="logo.png" alt="Nbula" style="height:64px;width:auto;mix-blend-mode:multiply;" />
+          </a>
+          <p>Páginas web profesionales y automatizaciones con IA para negocios que quieren crecer sin trabajar el doble.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="mailto:" class="social-btn" aria-label="Correo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-simple-links">
+          <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+              <li><a href="#features">Páginas web</a></li>
+              <li><a href="#features">Chatbot con IA</a></li>
+              <li><a href="#features">Automatizaciones</a></li>
+              <li><a href="#features">Captación de clientes</a></li>
+              <li><a href="#features">Visibilidad en Google</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Empresa</h4>
+            <ul>
+              <li><a href="#pricing">Precios</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Nbula — Todos los derechos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Nav scroll effect ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ── Intersection Observer for reveal animations ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Impact cards slide-up on scroll ──
+    const impactCards = document.querySelectorAll('.impact-card');
+    const impactObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          impactObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    impactCards.forEach(el => impactObserver.observe(el));
+
+    // ── Count-up animation for stats ──
+    const statNums = document.querySelectorAll('[data-target]');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.target >= 100 ? '' : '%';
+        let start = 0;
+        const duration = 1800;
+        const step = (timestamp) => {
+          if (!start) start = timestamp;
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.floor(eased * target);
+          el.textContent = target >= 1000
+            ? value.toLocaleString('es-ES') + '+'
+            : value + (suffix || '');
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target >= 1000 ? target.toLocaleString('es-ES') + '+' : target + suffix;
+        };
+        requestAnimationFrame(step);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => countObserver.observe(el));
+
+    // ── Mobile menu toggle ──
+    function toggleMenu() {
+      const links = document.querySelector('.nav__links');
+      const cta = document.querySelector('.nav__cta');
+      // Simple toggle — could expand for a proper mobile menu
+      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    }
+  </script>
+
+  <!-- ══════════════════════════════════
+       CHATBOT WIDGET
+  ══════════════════════════════════ -->
+  <style>
+    /* ── Launcher button ── */
+    #chat-launcher {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 4px 24px rgba(110,69,255,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform .2s ease, box-shadow .2s ease;
+      border: none;
+    }
+    #chat-launcher:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 32px rgba(110,69,255,.7);
+    }
+    #chat-launcher svg { width: 24px; height: 24px; color: #fff; }
+    #chat-launcher .chat-close { display: none; }
+    #chat-launcher.open .chat-open { display: none; }
+    #chat-launcher.open .chat-close { display: block; }
+
+    /* ── Chat window ── */
+    #chat-window {
+      position: fixed;
+      bottom: 96px;
+      right: 28px;
+      width: 360px;
+      height: 520px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(21,13,53,.12), 0 0 0 1px rgba(110,69,255,.08);
+      display: flex;
+      flex-direction: column;
+      z-index: 9998;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(16px) scale(.97);
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    #chat-window.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: all;
+    }
+
+    /* ── Header ── */
+    .cw-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cw-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cw-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+    }
+    .cw-info { flex: 1; min-width: 0; }
+    .cw-name {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .cw-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .65rem;
+      color: var(--green);
+      margin-top: 1px;
+    }
+    .cw-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .cw-close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+      border-radius: 6px;
+      transition: color .15s;
+      line-height: 0;
+    }
+    .cw-close-btn:hover { color: var(--ink); }
+
+    /* ── Messages ── */
+    #chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    #chat-messages::-webkit-scrollbar { width: 4px; }
+    #chat-messages::-webkit-scrollbar-track { background: transparent; }
+    #chat-messages::-webkit-scrollbar-thumb { background: rgba(110,69,255,.2); border-radius: 2px; }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      animation: msgIn .2s ease;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .msg-row.user { flex-direction: row-reverse; }
+    .msg-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .msg-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+    }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: .78rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .msg-row.bot .msg-bubble {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-row.user .msg-bubble {
+      background: var(--purple);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* ── Typing indicator ── */
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 10px 13px;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(110,69,255,.4);
+      animation: typing .9s ease-in-out infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: .15s; }
+    .typing-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing {
+      0%,60%,100% { transform: translateY(0); opacity: .4; }
+      30%          { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* ── Quick replies ── */
+    #chat-quick-replies {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 16px 12px;
+      flex-shrink: 0;
+    }
+    .quick-reply-btn {
+      background: rgba(110,69,255,.06);
+      border: 1px solid rgba(110,69,255,.2);
+      border-radius: var(--radius-pill);
+      color: var(--purple);
+      font-size: .73rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: background .15s, border-color .15s;
+      font-family: inherit;
+    }
+    .quick-reply-btn:hover {
+      background: rgba(110,69,255,.12);
+      border-color: rgba(110,69,255,.4);
+    }
+
+    /* ── Input row ── */
+    .cw-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+    #chat-input {
+      flex: 1;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      color: var(--ink);
+      font-size: .78rem;
+      padding: 9px 14px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color .15s;
+    }
+    #chat-input::placeholder { color: var(--muted); }
+    #chat-input:focus { border-color: rgba(110,69,255,.4); }
+    #chat-send {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s, transform .15s;
+    }
+    #chat-send:hover { background: #5c33f0; transform: scale(1.07); }
+    #chat-send svg { width: 16px; height: 16px; color: #fff; }
+
+    /* ── Notification badge ── */
+    .chat-notif {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #fff;
+      font-size: .55rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      #chat-window {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 88px;
+        height: 70vh;
+      }
+      #chat-launcher { bottom: 18px; right: 16px; }
+    }
+  </style>
+
+  <!-- Widget HTML -->
+  <button id="chat-launcher" aria-label="Abrir chat">
+    <svg class="chat-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <svg class="chat-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+    <span class="chat-notif" id="chat-notif">1</span>
+  </button>
+
+  <div id="chat-window" role="dialog" aria-label="Chat con Nbula">
+    <div class="cw-header">
+      <div class="cw-logo">
+        <img src="logo.png" alt="Nbula"/>
+      </div>
+      <div class="cw-info">
+        <div class="cw-name">Nbula · Asistente</div>
+        <div class="cw-status">
+          <span class="cw-status-dot"></span>
+          En línea ahora
+        </div>
+      </div>
+      <button class="cw-close-btn" id="chat-close-btn" aria-label="Cerrar chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-quick-replies">
+      <button class="quick-reply-btn">¿Cuántos clientes pierdo sin tener web?</button>
+      <button class="quick-reply-btn">¿Qué incluye cada servicio?</button>
+      <button class="quick-reply-btn">Quiero que me llamen</button>
+    </div>
+
+    <div class="cw-input-row">
+      <input id="chat-input" type="text" placeholder="Escribe tu mensaje..." autocomplete="off" maxlength="500"/>
+      <button id="chat-send" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const WEBHOOK = 'http://localhost:5678/webhook/chatbot';
+      const WELCOME = '¡Hola! 👋 Soy el asistente de Nbula. ¿Estás buscando conseguir más clientes para tu negocio?';
+
+      const launcher    = document.getElementById('chat-launcher');
+      const chatWindow  = document.getElementById('chat-window');
+      const messagesEl  = document.getElementById('chat-messages');
+      const inputEl     = document.getElementById('chat-input');
+      const sendBtn     = document.getElementById('chat-send');
+      const closeBtn    = document.getElementById('chat-close-btn');
+      const quickReps   = document.getElementById('chat-quick-replies');
+      const notifBadge  = document.getElementById('chat-notif');
+
+      let chatHistory = [];
+      let isOpen = false;
+      let isWaiting = false;
+      let welcomed = false;
+
+      /* ── Open / Close ── */
+      function toggleChat() {
+        isOpen = !isOpen;
+        chatWindow.classList.toggle('open', isOpen);
+        launcher.classList.toggle('open', isOpen);
+        if (notifBadge) notifBadge.style.display = 'none';
+        if (isOpen && !welcomed) {
+          welcomed = true;
+          setTimeout(() => addBotMessage(WELCOME), 300);
+        }
+        if (isOpen) setTimeout(() => inputEl.focus(), 350);
+      }
+
+      launcher.addEventListener('click', toggleChat);
+      closeBtn.addEventListener('click', toggleChat);
+
+      /* ── Quick replies ── */
+      quickReps.querySelectorAll('.quick-reply-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.textContent.trim();
+          quickReps.style.display = 'none';
+          sendMessage(text);
+        });
+      });
+
+      /* ── Send on Enter ── */
+      inputEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+      });
+      sendBtn.addEventListener('click', handleSend);
+
+      function handleSend() {
+        const text = inputEl.value.trim();
+        if (!text || isWaiting) return;
+        inputEl.value = '';
+        quickReps.style.display = 'none';
+        sendMessage(text);
+      }
+
+      /* ── Core send ── */
+      async function sendMessage(text) {
+        addUserMessage(text);
+        chatHistory.push({ role: 'user', content: text });
+        isWaiting = true;
+        sendBtn.disabled = true;
+        const typingId = showTyping();
+
+        try {
+          const res = await fetch(WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, history: chatHistory })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          removeTyping(typingId);
+          const reply = data.reply || data.message || 'Lo siento, ha habido un error. Inténtalo de nuevo.';
+          addBotMessage(reply);
+          chatHistory.push({ role: 'assistant', content: reply });
+        } catch (err) {
+          removeTyping(typingId);
+          addBotMessage('Parece que hay un problema de conexión. Puedes contactarnos directamente por WhatsApp. 📱');
+        } finally {
+          isWaiting = false;
+          sendBtn.disabled = false;
+          inputEl.focus();
+        }
+      }
+
+      /* ── DOM helpers ── */
+      function addBotMessage(text) {
+        const row = document.createElement('div');
+        row.className = 'msg-row bot';
+        row.innerHTML = `
+          <div class="msg-avatar"><img src="logo.png" alt="Nbula"/></div>
+          <div class="msg-bubble">${escHtml(text)}</div>`;
+        messagesEl.appendChild(row);
+        scrollBottom();
+      }
+
+      function addUserMessage(text) {
+        const row = document.createElement('div');
+        row.className = 'msg-row user';
+        row.innerHTML = `<div class="msg-bubble">${escHtml(text)}</div>`;
+        messagesEl.appendChild(row);
+        scrollBottom();
+      }
+
+      function showTyping() {
+        const id = 'typing-' + Date.now();
+        const row = document.createElement('div');
+        row.className = 'msg-row bot';
+        row.id = id;
+        row.innerHTML = `
+          <div class="msg-avatar"><img src="logo.png" alt="Nbula"/></div>
+          <div class="msg-bubble" style="padding:0;background:#f7f5ff;border:1px solid #e8e3f4;">
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+          </div>`;
+        messagesEl.appendChild(row);
+        scrollBottom();
+        return id;
+      }
+
+      function removeTyping(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+
+      function scrollBottom() {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function escHtml(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+      }
+    })();
+  </script>
+</body>
+</html>

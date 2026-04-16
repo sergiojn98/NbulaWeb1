@@ -1,0 +1,370 @@
+{
+  "name": "Nbula · Chatbot Avanzado v2 — Captación y Gestión de Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatbot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "n1-webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "nbula-chatbot-v2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ═══════════════════════════════════════════════\n// ANÁLISIS COMPLETO: detección, clasificación,\n// respuestas predefinidas y contexto para OpenAI\n// ═══════════════════════════════════════════════\n\nconst body = $input.first().json.body || $input.first().json;\nconst message   = (body.message || '').trim();\nconst history   = Array.isArray(body.history) ? body.history : [];\nconst sessionId = body.sessionId || ('sess_' + Date.now());\nconst msgLower  = message.toLowerCase();\n\n// ── 1. Detección de datos de contacto ──\nconst emailRgx  = /[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}/;\nconst phoneRgx  = /(\\+34[\\s\\-]?|0034[\\s\\-]?)?[6789]\\d{2}[\\s\\.\\-]?\\d{3}[\\s\\.\\-]?\\d{3}/;\nconst emailHit  = message.match(emailRgx);\nconst phoneHit  = message.match(phoneRgx);\nconst contactData = emailHit ? emailHit[0] : (phoneHit ? phoneHit[0].trim() : null);\nconst contactType = emailHit ? 'email' : (phoneHit ? 'telefono' : null);\nconst leadCaptured = Boolean(contactData);\n\n// ── 2. Clasificación del lead ──\nconst hotKW    = ['precio','cuanto cuesta','cuánto cuesta','quiero empezar','contratar','me interesa','llamar','whatsapp','teléfono','telefono','contactar','plan básico','plan profesional','cuánto cobráis','cuanto cobráis','empezar','reservar','comprar'];\nconst mediumKW = ['cómo funciona','como funciona','qué incluye','que incluye','diferencia','ejemplo','cuánto tiempo','cuanto tiempo','proceso','pasos','garantía','garantia'];\nlet leadStatus = 'frio';\nif (leadCaptured || hotKW.some(k => msgLower.includes(k)))    leadStatus = 'caliente';\nelse if (mediumKW.some(k => msgLower.includes(k)))             leadStatus = 'medio';\n\n// ── 3. Respuestas predefinidas (ahorro de créditos OpenAI) ──\nconst predefinedMap = {\n  'precio':          '💶 Tenemos 3 planes sin permanencia: Básico 195€, Profesional 395€ (el más popular) y A medida. El Profesional incluye captación automática y atención 24h. ¿Te explico qué diferencia hay entre ellos?',\n  'cuanto cuesta':   '💶 Nuestros planes empiezan desde 195€ pago único. El más recomendado es el Profesional (395€) porque incluye todo para captar clientes automáticamente. ¿Quieres saber qué incluye exactamente?',\n  'cuánto cuesta':   '💶 Nuestros planes empiezan desde 195€ pago único. El más recomendado es el Profesional (395€) porque incluye todo para captar clientes automáticamente. ¿Quieres saber qué incluye exactamente?',\n  'qué haces':       '🎯 Hacemos que tu negocio consiga más clientes de forma continua: diseñamos tu presencia online, configuramos captación automática y atención 24/7. ¿Tu negocio tiene web ahora mismo?',\n  'que haces':       '🎯 Hacemos que tu negocio consiga más clientes de forma continua: diseñamos tu presencia online, configuramos captación automática y atención 24/7. ¿Tu negocio tiene web ahora mismo?',\n  'servicios':       '🚀 Tres cosas clave: presencia online profesional, captación automática de clientes y atención 24/7. Todo para que tu negocio trabaje por ti. ¿Cuál es el mayor reto de tu negocio ahora mismo?',\n  'qué incluye':     '📦 El Plan Profesional incluye: web profesional adaptada a móvil, sistema de captación de leads, respuestas automáticas, atención 24h y optimización para Google. ¿Quieres que te preparemos una propuesta?',\n  'que incluye':     '📦 El Plan Profesional incluye: web profesional adaptada a móvil, sistema de captación de leads, respuestas automáticas, atención 24h y optimización para Google. ¿Quieres que te preparemos una propuesta?',\n  'garantía':        '✅ Trabajamos con resultados reales: no cobramos si no quedas satisfecho en los primeros 30 días. ¿Quieres que te contemos cómo funciona el proceso paso a paso?',\n  'garantia':        '✅ Trabajamos con resultados reales: no cobramos si no quedas satisfecho en los primeros 30 días. ¿Quieres que te contemos cómo funciona el proceso paso a paso?',\n};\n\nlet predefinedResponse = null;\nlet useAI = true;\nfor (const [kw, resp] of Object.entries(predefinedMap)) {\n  if (msgLower.includes(kw)) { predefinedResponse = resp; useAI = false; break; }\n}\n\n// ── 4. System prompt para OpenAI ──\nconst systemPrompt = `Eres un asesor comercial de Nbula, empresa especializada en ayudar a negocios locales a conseguir más clientes y ahorrar tiempo en su gestión diaria.\n\nSERVICIOS:\n- Páginas web profesionales que aparecen en Google y convierten visitas en clientes\n- Captación automática de leads con formularios y WhatsApp integrado\n- Asistente que atiende clientes y recoge contactos las 24 horas\n- Automatización de procesos: confirmaciones, recordatorios, seguimientos\n\nPLANES: Básico 195€ (pago único) | Profesional 395€ (recomendado) | A medida\n\nMISIÓN: Conseguir que el visitante deje su contacto (email o teléfono).\n\nREGLAS ESTRICTAS:\n1. Solo habla de clientes, ingresos y tiempo ahorrado. Nunca menciones tecnología, IA, código ni APIs.\n2. Máximo 3 frases por respuesta. Directo y claro.\n3. Siempre termina con una pregunta o acción concreta.\n4. Cuando detectes interés real → pregunta: \"¿Prefieres que te contactemos por WhatsApp o por email?\"\n5. Cuando el usuario elija canal → pide el dato concreto: \"Perfecto, ¿cuál es tu [número/email]?\"\n6. Si te dan un contacto → responde con entusiasmo y confirma que les contactarás pronto.\n7. Tono cercano y natural. Nunca prometas resultados exactos, di \"en negocios similares\" o \"normalmente\".\n8. Si preguntan por precio → menciona brevemente los planes y dirige a contacto para resolver dudas.`;\n\nreturn [{\n  json: {\n    message,\n    history,\n    sessionId,\n    systemPrompt,\n    useAI,\n    predefinedResponse,\n    contactData,\n    contactType,\n    leadCaptured,\n    leadStatus,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "n2-analyze",
+      "name": "Code: Análisis Completo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-useai",
+              "leftValue": "={{ $json.useAI }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n3-if-useai",
+      "name": "IF: ¿Usar OpenAI?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Construir array de mensajes para OpenAI\n// incluyendo los últimos 10 turnos del historial\nconst item = $input.first().json;\nconst messages = [\n  { role: 'system', content: item.systemPrompt },\n  ...(item.history || []).slice(-10),\n  { role: 'user', content: item.message }\n];\nreturn [{ json: { ...item, openai_messages: messages } }];"
+      },
+      "id": "n4-prepare-msgs",
+      "name": "Code: Preparar Mensajes IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 160]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "asgn-predef",
+              "name": "aiReply",
+              "value": "={{ $json.predefinedResponse }}",
+              "type": "string"
+            },
+            {
+              "id": "asgn-source",
+              "name": "replySource",
+              "value": "predefined",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n5-predefined",
+      "name": "Set: Respuesta Predefinida",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [900, 440]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', max_tokens: 200, temperature: 0.7, messages: $json.openai_messages }) }}",
+        "options": {}
+      },
+      "id": "n6-openai",
+      "name": "HTTP: OpenAI Chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 160]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      },
+      "id": "n7-merge-response",
+      "name": "Merge: Unir Respuestas",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Recuperar datos del análisis original\nconst analyzed = $('Code: Análisis Completo').first().json;\n\n// Determinar de qué rama viene la respuesta\nconst item = $input.first().json;\nlet aiReply = '';\n\nif (item.choices && item.choices[0]) {\n  // Viene de OpenAI\n  aiReply = item.choices[0].message.content.trim();\n} else if (item.aiReply) {\n  // Viene de respuesta predefinida\n  aiReply = item.aiReply;\n} else {\n  aiReply = 'Lo siento, ha habido un problema. ¿Puedes repetir tu pregunta?';\n}\n\nreturn [{\n  json: {\n    reply:         aiReply,\n    leadCaptured:  analyzed.leadCaptured,\n    leadStatus:    analyzed.leadStatus,\n    contactData:   analyzed.contactData,\n    contactType:   analyzed.contactType,\n    sessionId:     analyzed.sessionId,\n    message:       analyzed.message,\n    timestamp:     analyzed.timestamp\n  }\n}];"
+      },
+      "id": "n8-format-reply",
+      "name": "Code: Construir Respuesta Final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-lead",
+              "leftValue": "={{ $json.leadCaptured }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n9-if-lead",
+      "name": "IF: ¿Lead Capturado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "INTRODUCE_TU_GOOGLE_SHEET_ID_AQUI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Fecha":      "={{ $json.timestamp }}",
+            "SessionID":  "={{ $json.sessionId }}",
+            "Contacto":   "={{ $json.contactData }}",
+            "Tipo":       "={{ $json.contactType }}",
+            "Estado":     "={{ $json.leadStatus }}",
+            "Mensaje":    "={{ $json.message }}"
+          },
+          "matchingColumns": ["SessionID"],
+          "schema": [
+            {"id": "Fecha",     "displayName": "Fecha",     "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false},
+            {"id": "SessionID", "displayName": "SessionID", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "Contacto",  "displayName": "Contacto",  "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false},
+            {"id": "Tipo",      "displayName": "Tipo",      "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false},
+            {"id": "Estado",    "displayName": "Estado",    "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false},
+            {"id": "Mensaje",   "displayName": "Mensaje",   "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false}
+          ]
+        },
+        "options": {}
+      },
+      "id": "n10-sheets",
+      "name": "Google Sheets: Guardar Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [2000, 160]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-hot",
+              "leftValue": "={{ $json.leadStatus }}",
+              "rightValue": "caliente",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n11-if-hot",
+      "name": "IF: ¿Lead Caliente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [2220, 160]
+    },
+    {
+      "parameters": {
+        "sendTo": "TU_EMAIL_DE_NEGOCIO@ejemplo.com",
+        "subject": "=🔥 Lead {{ $json.leadStatus }} capturado — {{ $json.contactData }}",
+        "emailType": "html",
+        "message": "=<div style=\"font-family:sans-serif;max-width:520px;\">\n  <h2 style=\"color:#6e45ff;\">🔥 Nuevo lead capturado</h2>\n  <table style=\"width:100%;border-collapse:collapse;\">\n    <tr><td style=\"padding:8px;font-weight:bold;border-bottom:1px solid #eee;\">Estado</td><td style=\"padding:8px;border-bottom:1px solid #eee;\">{{ $json.leadStatus.toUpperCase() }}</td></tr>\n    <tr><td style=\"padding:8px;font-weight:bold;border-bottom:1px solid #eee;\">Contacto</td><td style=\"padding:8px;border-bottom:1px solid #eee;\">{{ $json.contactData }}</td></tr>\n    <tr><td style=\"padding:8px;font-weight:bold;border-bottom:1px solid #eee;\">Canal</td><td style=\"padding:8px;border-bottom:1px solid #eee;\">{{ $json.contactType }}</td></tr>\n    <tr><td style=\"padding:8px;font-weight:bold;border-bottom:1px solid #eee;\">Último mensaje</td><td style=\"padding:8px;border-bottom:1px solid #eee;\">{{ $json.message }}</td></tr>\n    <tr><td style=\"padding:8px;font-weight:bold;border-bottom:1px solid #eee;\">Sesión</td><td style=\"padding:8px;border-bottom:1px solid #eee;\">{{ $json.sessionId }}</td></tr>\n    <tr><td style=\"padding:8px;font-weight:bold;\">Fecha</td><td style=\"padding:8px;\">{{ $json.timestamp }}</td></tr>\n  </table>\n  <p style=\"margin-top:20px;color:#666;\">Responde cuanto antes — los leads calientes se enfrían en 30 minutos.</p>\n</div>",
+        "options": {}
+      },
+      "id": "n12-gmail",
+      "name": "Gmail: Notificar Negocio",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [2440, 80]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      },
+      "id": "n13-merge-final",
+      "name": "Merge: Convergencia Final",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [2660, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  reply:         $('Code: Construir Respuesta Final').first().json.reply,\n  leadCaptured:  $('Code: Construir Respuesta Final').first().json.leadCaptured,\n  leadStatus:    $('Code: Construir Respuesta Final').first().json.leadStatus\n}) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {"name": "Access-Control-Allow-Origin",  "value": "*"},
+              {"name": "Access-Control-Allow-Headers", "value": "Content-Type"},
+              {"name": "Content-Type",                 "value": "application/json"}
+            ]
+          }
+        }
+      },
+      "id": "n14-respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2880, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [{"node": "Code: Análisis Completo", "type": "main", "index": 0}]
+      ]
+    },
+    "Code: Análisis Completo": {
+      "main": [
+        [{"node": "IF: ¿Usar OpenAI?", "type": "main", "index": 0}]
+      ]
+    },
+    "IF: ¿Usar OpenAI?": {
+      "main": [
+        [{"node": "Code: Preparar Mensajes IA",  "type": "main", "index": 0}],
+        [{"node": "Set: Respuesta Predefinida",  "type": "main", "index": 0}]
+      ]
+    },
+    "Code: Preparar Mensajes IA": {
+      "main": [
+        [{"node": "HTTP: OpenAI Chat", "type": "main", "index": 0}]
+      ]
+    },
+    "HTTP: OpenAI Chat": {
+      "main": [
+        [{"node": "Merge: Unir Respuestas", "type": "main", "index": 0}]
+      ]
+    },
+    "Set: Respuesta Predefinida": {
+      "main": [
+        [{"node": "Merge: Unir Respuestas", "type": "main", "index": 1}]
+      ]
+    },
+    "Merge: Unir Respuestas": {
+      "main": [
+        [{"node": "Code: Construir Respuesta Final", "type": "main", "index": 0}]
+      ]
+    },
+    "Code: Construir Respuesta Final": {
+      "main": [
+        [{"node": "IF: ¿Lead Capturado?", "type": "main", "index": 0}]
+      ]
+    },
+    "IF: ¿Lead Capturado?": {
+      "main": [
+        [{"node": "Google Sheets: Guardar Lead", "type": "main", "index": 0}],
+        [{"node": "Merge: Convergencia Final",  "type": "main", "index": 2}]
+      ]
+    },
+    "Google Sheets: Guardar Lead": {
+      "main": [
+        [{"node": "IF: ¿Lead Caliente?", "type": "main", "index": 0}]
+      ]
+    },
+    "IF: ¿Lead Caliente?": {
+      "main": [
+        [{"node": "Gmail: Notificar Negocio",    "type": "main", "index": 0}],
+        [{"node": "Merge: Convergencia Final",   "type": "main", "index": 1}]
+      ]
+    },
+    "Gmail: Notificar Negocio": {
+      "main": [
+        [{"node": "Merge: Convergencia Final", "type": "main", "index": 0}]
+      ]
+    },
+    "Merge: Convergencia Final": {
+      "main": [
+        [{"node": "Respond to Webhook", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "nbula-chatbot-v2"
+  },
+  "pinData": {}
+}

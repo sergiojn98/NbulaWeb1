@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Restaurante La Bóveda · Informe de Impacto Digital · Nbula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ─── Reset & Base ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;height:100%}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#F4F5F7;
+  color:#111827;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  overflow:hidden;
+}
+
+/* ─── CSS Variables ────────────────────────────────── */
+:root{
+  --indigo:#6366F1;
+  --indigo-light:#EEF2FF;
+  --indigo-dark:#4F46E5;
+  --green:#10B981;
+  --green-light:#ECFDF5;
+  --amber:#F59E0B;
+  --amber-light:#FFFBEB;
+  --red:#EF4444;
+  --red-light:#FEF2F2;
+  --purple:#8B5CF6;
+  --purple-light:#F5F3FF;
+  --border:#E5E7EB;
+  --muted:#6B7280;
+  --muted-light:#9CA3AF;
+  --card:#FFFFFF;
+  --bg:#F4F5F7;
+  --sidebar-w:240px;
+  --topbar-h:60px;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -1px rgba(0,0,0,.04);
+}
+
+/* ─── Sidebar ──────────────────────────────────────── */
+.sidebar{
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  height:100vh;
+  background:#FFFFFF;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  left:0;top:0;bottom:0;
+  z-index:50;
+  overflow-y:auto;
+}
+.sidebar-logo{
+  padding:20px 20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-logo img{
+  height:44px;
+  width:auto;
+  mix-blend-mode:multiply;
+  display:block;
+}
+.sidebar-business{
+  padding:14px 20px 10px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-business-name{
+  font-size:.78rem;
+  font-weight:700;
+  color:#111827;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sidebar-business-sub{
+  font-size:.68rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+.sidebar-nav{
+  padding:12px 0;
+  flex:1;
+}
+.nav-label{
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-light);
+  padding:8px 20px 4px;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 20px;
+  font-size:.8rem;
+  font-weight:500;
+  color:var(--muted);
+  cursor:pointer;
+  border-radius:0;
+  transition:all .15s;
+  text-decoration:none;
+  border-left:2px solid transparent;
+}
+.nav-item:hover{color:#111827;background:#F9FAFB;}
+.nav-item.active{
+  color:var(--indigo);
+  background:var(--indigo-light);
+  border-left-color:var(--indigo);
+  font-weight:600;
+}
+.nav-icon{
+  width:16px;height:16px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:.85rem;
+}
+.sidebar-footer{
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+}
+.powered-badge{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:.7rem;
+  color:var(--muted);
+}
+.powered-badge img{
+  height:20px;
+  width:auto;
+  mix-blend-mode:multiply;
+  opacity:.6;
+}
+.live-indicator{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:.68rem;
+  color:var(--green);
+  font-weight:600;
+  margin-top:8px;
+}
+.pulse-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  animation:pulse 2s ease-in-out infinite;
+  flex-shrink:0;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4);}
+  50%{box-shadow:0 0 0 5px rgba(16,185,129,0);}
+}
+
+/* ─── Main Layout ──────────────────────────────────── */
+.main-wrap{
+  margin-left:var(--sidebar-w);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* ─── Topbar ───────────────────────────────────────── */
+.topbar{
+  height:var(--topbar-h);
+  background:#FFFFFF;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  flex-shrink:0;
+  gap:16px;
+}
+.topbar-left{
+  display:flex;
+  flex-direction:column;
+}
+.topbar-title{
+  font-size:.92rem;
+  font-weight:700;
+  color:#111827;
+  line-height:1.2;
+}
+.topbar-sub{
+  font-size:.7rem;
+  color:var(--muted);
+  margin-top:1px;
+}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.period-pill{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:.75rem;
+  font-weight:500;
+  color:#374151;
+  cursor:pointer;
+  background:#fff;
+  white-space:nowrap;
+}
+.period-pill:hover{border-color:var(--indigo);color:var(--indigo);}
+.btn-share{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 16px;
+  background:var(--indigo);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:.78rem;
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s;
+  white-space:nowrap;
+}
+.btn-share:hover{background:var(--indigo-dark);}
+
+/* ─── Content ──────────────────────────────────────── */
+.content{
+  flex:1;
+  overflow-y:auto;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+
+/* ─── Cards ────────────────────────────────────────── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card-pad{padding:20px 24px;}
+
+/* ─── KPI Row ──────────────────────────────────────── */
+.kpi-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.kpi-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px 22px 18px;
+  position:relative;
+  overflow:hidden;
+  transition:box-shadow .2s,transform .2s;
+}
+.kpi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.kpi-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--accent,var(--indigo));
+}
+.kpi-label{
+  font-size:.72rem;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:8px;
+}
+.kpi-value{
+  font-size:2rem;
+  font-weight:800;
+  color:#111827;
+  line-height:1;
+  margin-bottom:8px;
+  letter-spacing:-1px;
+}
+.kpi-trend{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:.72rem;
+  font-weight:600;
+}
+.trend-up{color:var(--green);}
+.trend-down{color:var(--red);}
+.trend-cmp{color:var(--muted);font-weight:400;margin-left:2px;}
+.sparkline{margin-top:10px;}
+
+/* ─── Section Headers ──────────────────────────────── */
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.section-icon{font-size:1.1rem;line-height:1;}
+.section-heading{
+  font-size:.95rem;
+  font-weight:700;
+  color:#111827;
+}
+.section-heading span{
+  display:block;
+  font-size:.7rem;
+  font-weight:400;
+  color:var(--muted);
+  margin-top:1px;
+}
+
+/* ─── Metric Cards Grid ────────────────────────────── */
+.metrics-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+.metric-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  transition:box-shadow .15s;
+}
+.metric-card:hover{box-shadow:var(--shadow-md);}
+.metric-icon-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+.metric-icon-wrap{
+  width:34px;height:34px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  flex-shrink:0;
+}
+.metric-badge{
+  font-size:.65rem;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:20px;
+  display:flex;align-items:center;gap:3px;
+}
+.badge-up{background:var(--green-light);color:var(--green);}
+.badge-down{background:var(--red-light);color:var(--red);}
+.metric-num{
+  font-size:1.6rem;
+  font-weight:800;
+  color:#111827;
+  letter-spacing:-0.5px;
+  line-height:1;
+  margin-bottom:3px;
+}
+.metric-name{
+  font-size:.73rem;
+  font-weight:600;
+  color:#374151;
+  margin-bottom:3px;
+}
+.metric-hint{
+  font-size:.65rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* ─── Chart containers ─────────────────────────────── */
+.chart-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+}
+.chart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:16px;
+}
+.chart-title{
+  font-size:.8rem;
+  font-weight:700;
+  color:#111827;
+}
+.chart-sub{
+  font-size:.68rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+.chart-legend{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:.65rem;
+  color:var(--muted);
+  font-weight:500;
+}
+.legend-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+}
+svg.chart{display:block;width:100%;}
+
+/* ─── Traffic Source Bars ──────────────────────────── */
+.traffic-sources{margin-top:20px;}
+.traffic-title{
+  font-size:.75rem;
+  font-weight:700;
+  color:#374151;
+  margin-bottom:12px;
+}
+.source-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.source-label{
+  width:110px;
+  font-size:.72rem;
+  font-weight:500;
+  color:#374151;
+  flex-shrink:0;
+  display:flex;align-items:center;gap:6px;
+}
+.source-bar-wrap{
+  flex:1;
+  height:8px;
+  background:#F3F4F6;
+  border-radius:4px;
+  overflow:hidden;
+}
+.source-bar{
+  height:100%;
+  border-radius:4px;
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);
+}
+.source-pct{
+  font-size:.7rem;
+  font-weight:700;
+  color:#374151;
+  width:36px;
+  text-align:right;
+  flex-shrink:0;
+}
+.source-num{
+  font-size:.65rem;
+  color:var(--muted);
+  width:48px;
+  text-align:right;
+  flex-shrink:0;
+}
+
+/* ─── Before/After ─────────────────────────────────── */
+.before-after{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:0;
+  align-items:center;
+  margin-top:16px;
+}
+.ba-box{
+  background:#F9FAFB;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+}
+.ba-box.after{
+  background:var(--green-light);
+  border-color:rgba(16,185,129,.25);
+}
+.ba-tag{
+  font-size:.62rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.ba-box.after .ba-tag{color:var(--green);}
+.ba-value{
+  font-size:1.8rem;
+  font-weight:800;
+  color:#111827;
+  letter-spacing:-1px;
+  line-height:1;
+}
+.ba-box.after .ba-value{color:var(--green);}
+.ba-label{
+  font-size:.72rem;
+  color:var(--muted);
+  margin-top:5px;
+}
+.ba-box.after .ba-label{color:#065F46;}
+.ba-arrow{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 12px;
+  font-size:1.4rem;
+  color:var(--green);
+}
+
+/* ─── ROI Bar ───────────────────────────────────────── */
+.roi-bar-wrap{
+  margin-top:18px;
+  padding:18px 20px;
+  background:linear-gradient(135deg,#ECFDF5,#F0FDF4);
+  border:1px solid rgba(16,185,129,.2);
+  border-radius:10px;
+}
+.roi-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:10px;
+}
+.roi-label{font-size:.75rem;font-weight:600;color:#065F46;}
+.roi-pct{
+  font-size:1.8rem;
+  font-weight:800;
+  color:var(--green);
+  letter-spacing:-1px;
+}
+.roi-track{
+  height:12px;
+  background:rgba(16,185,129,.15);
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.roi-fill{
+  height:100%;
+  background:linear-gradient(90deg,#10B981,#059669);
+  border-radius:6px;
+  width:0;
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+}
+.roi-caption{
+  font-size:.72rem;
+  color:#065F46;
+  font-weight:500;
+}
+.roi-caption strong{font-weight:700;}
+
+/* ─── Chat Feed ─────────────────────────────────────── */
+.chat-feed{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:16px;
+}
+.chat-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  background:#F9FAFB;
+  border:1px solid var(--border);
+  border-radius:10px;
+  transition:background .15s;
+}
+.chat-row:hover{background:#F3F4F6;}
+.chat-avatar{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;
+  font-weight:700;
+  color:#fff;
+  flex-shrink:0;
+}
+.chat-body{flex:1;min-width:0;}
+.chat-name{font-size:.75rem;font-weight:700;color:#111827;}
+.chat-msg{
+  font-size:.7rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-top:1px;
+}
+.chat-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+  flex-shrink:0;
+}
+.chat-status{
+  font-size:.63rem;
+  font-weight:600;
+  padding:3px 8px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.status-ok{background:var(--green-light);color:var(--green);}
+.status-pending{background:#F3F4F6;color:var(--muted);}
+.status-human{background:var(--amber-light);color:var(--amber);}
+.chat-time{font-size:.62rem;color:var(--muted-light);}
+
+/* ─── Star Rating ───────────────────────────────────── */
+.rating-block{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:28px;
+  align-items:center;
+  padding:18px 20px;
+  background:#FFFBEB;
+  border:1px solid rgba(245,158,11,.2);
+  border-radius:10px;
+  margin-bottom:16px;
+}
+.rating-big{text-align:center;}
+.rating-number{
+  font-size:3.5rem;
+  font-weight:800;
+  color:#92400E;
+  letter-spacing:-2px;
+  line-height:1;
+}
+.stars-row{
+  display:flex;gap:2px;
+  justify-content:center;
+  margin:4px 0;
+}
+.star{font-size:1.1rem;}
+.star.full{color:#F59E0B;}
+.star.half{color:#F59E0B;opacity:.6;}
+.star.empty{color:#D1D5DB;}
+.rating-before{
+  font-size:.65rem;
+  color:#92400E;
+  font-weight:500;
+}
+.rating-progress{flex:1;}
+.rp-title{font-size:.78rem;font-weight:700;color:#92400E;margin-bottom:10px;}
+.rp-evolution{
+  display:flex;align-items:center;gap:12px;
+}
+.rp-old{
+  font-size:1.2rem;font-weight:700;color:#D1D5DB;text-decoration:line-through;
+}
+.rp-arrow{font-size:1rem;color:var(--amber);}
+.rp-new{font-size:1.8rem;font-weight:800;color:var(--amber);}
+.rp-badge{
+  background:var(--green);
+  color:#fff;
+  font-size:.65rem;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:20px;
+}
+.rp-caption{
+  font-size:.68rem;color:#92400E;margin-top:8px;
+}
+
+/* ─── Review Cards ──────────────────────────────────── */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.review-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.review-top{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.review-avatar{
+  width:30px;height:30px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#F59E0B,#EF4444);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.review-name{font-size:.72rem;font-weight:700;color:#111827;}
+.review-stars{display:flex;gap:1px;margin-top:1px;}
+.review-star{font-size:.65rem;color:#F59E0B;}
+.review-text{
+  font-size:.7rem;color:#374151;
+  line-height:1.5;
+  font-style:italic;
+}
+.review-date{font-size:.62rem;color:var(--muted);margin-top:6px;}
+
+/* ─── Live Section ──────────────────────────────────── */
+.live-hero{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px 20px;
+  background:linear-gradient(135deg,var(--green-light),#F0FDF4);
+  border:1px solid rgba(16,185,129,.2);
+  border-radius:10px;
+  margin-bottom:16px;
+}
+.live-count{
+  font-size:2.8rem;
+  font-weight:800;
+  color:var(--green);
+  letter-spacing:-2px;
+  line-height:1;
+}
+.live-text{
+  font-size:.8rem;
+  font-weight:600;
+  color:#065F46;
+}
+.live-sub{
+  font-size:.68rem;
+  color:#6EE7B7;
+  margin-top:2px;
+}
+
+.contact-feed{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:20px;
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+}
+.contact-type{
+  width:32px;height:32px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;
+  flex-shrink:0;
+}
+.contact-info{flex:1;min-width:0;}
+.contact-name{font-size:.75rem;font-weight:700;color:#111827;}
+.contact-preview{
+  font-size:.68rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-top:1px;
+}
+.contact-channel{
+  font-size:.62rem;
+  font-weight:600;
+  padding:2px 7px;
+  border-radius:6px;
+  flex-shrink:0;
+}
+.ch-form{background:#EEF2FF;color:var(--indigo);}
+.ch-wa{background:#DCFCE7;color:#16A34A;}
+.ch-email{background:#F3F4F6;color:var(--muted);}
+.contact-time{
+  font-size:.62rem;
+  color:var(--muted-light);
+  flex-shrink:0;
+  text-align:right;
+}
+
+/* ─── Footer timestamp ──────────────────────────────── */
+.content-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0 4px;
+  border-top:1px solid var(--border);
+  font-size:.65rem;
+  color:var(--muted-light);
+}
+
+/* ─── Section wrapper ────────────────────────────────── */
+.section-block{
+  display:flex;
+  flex-direction:column;
+}
+
+/* ─── Scrollspy active ──────────────────────────────── */
+.nav-item.active{
+  color:var(--indigo);
+  background:var(--indigo-light);
+  border-left:2px solid var(--indigo);
+}
+
+/* ─── Two-col grid ──────────────────────────────────── */
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media(max-width:1100px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .reviews-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  body{overflow:auto;}
+  .sidebar{display:none;}
+  .main-wrap{margin-left:0;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .metrics-grid{grid-template-columns:1fr 1fr;}
+  .before-after{grid-template-columns:1fr;}
+  .ba-arrow{transform:rotate(90deg);padding:8px 0;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+  .rating-block{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="logo.png" alt="Nbula"/>
+  </div>
+  <div class="sidebar-business">
+    <div class="sidebar-business-name">Restaurante La Bóveda</div>
+    <div class="sidebar-business-sub">Madrid · Informe Junio 2025</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Resumen</div>
+    <a class="nav-item active" href="#kpis">
+      <span class="nav-icon">⚡</span> KPIs principales
+    </a>
+    <div class="nav-label">Métricas</div>
+    <a class="nav-item" href="#visibilidad">
+      <span class="nav-icon">📡</span> Visibilidad web
+    </a>
+    <a class="nav-item" href="#captacion">
+      <span class="nav-icon">🎯</span> Captación
+    </a>
+    <a class="nav-item" href="#economico">
+      <span class="nav-icon">💶</span> Impacto económico
+    </a>
+    <a class="nav-item" href="#ia">
+      <span class="nav-icon">🤖</span> Automatización IA
+    </a>
+    <a class="nav-item" href="#reputacion">
+      <span class="nav-icon">⭐</span> Reputación
+    </a>
+    <a class="nav-item" href="#realtime">
+      <span class="nav-icon">🟢</span> Tiempo real
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="powered-badge">
+      <img src="logo.png" alt="Nbula"/>
+      Powered by Nbula
+    </div>
+    <div class="live-indicator">
+      <span class="pulse-dot"></span>
+      Datos en vivo
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─────────────────────────────────────── -->
+<div class="main-wrap">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Informe de Impacto Digital</div>
+      <div class="topbar-sub">Restaurante La Bóveda · Madrid</div>
+    </div>
+    <div class="topbar-right">
+      <div class="period-pill">
+        📅 Junio 2025
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <button class="btn-share">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Compartir informe
+      </button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="content">
+
+    <!-- ── SECTION 0: KPIs ── -->
+    <div id="kpis" class="section-block">
+      <div class="kpi-row">
+        <div class="kpi-card" style="--accent:#10B981">
+          <div class="kpi-label">Clientes nuevos</div>
+          <div class="kpi-value" data-count="47">0</div>
+          <div class="kpi-trend trend-up">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +32%
+            <span class="trend-cmp">vs mes anterior</span>
+          </div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:6px;">+32% más clientes este mes</div>
+        </div>
+        <div class="kpi-card" style="--accent:#6366F1">
+          <div class="kpi-label">Ingresos estimados</div>
+          <div class="kpi-value" style="font-size:1.7rem;" data-count="8240" data-prefix="€" data-format="euro">€0</div>
+          <div class="kpi-trend trend-up">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +18%
+            <span class="trend-cmp">vs mes anterior</span>
+          </div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:6px;">Atribuidos a la presencia web</div>
+        </div>
+        <div class="kpi-card" style="--accent:#8B5CF6">
+          <div class="kpi-label">Conversaciones IA</div>
+          <div class="kpi-value" data-count="312">0</div>
+          <div class="kpi-trend trend-up">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +41%
+            <span class="trend-cmp">vs mes anterior</span>
+          </div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:6px;">Gestionadas sin intervención humana</div>
+        </div>
+        <div class="kpi-card" style="--accent:#F59E0B">
+          <div class="kpi-label">ROI de la inversión</div>
+          <div class="kpi-value" style="color:#D97706;" data-count="680" data-suffix="%">0%</div>
+          <div class="kpi-trend trend-up">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            Creciendo
+          </div>
+          <!-- Sparkline -->
+          <svg class="sparkline" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:8px;height:28px;">
+            <polyline points="0,25 20,22 40,18 60,14 80,9 100,5 120,2" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="120" cy="2" r="3" fill="#F59E0B"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: VISIBILIDAD ── -->
+    <div id="visibilidad" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">📡</span>
+          <div class="section-heading">
+            Visibilidad en Internet
+            <span>Cómo te encuentra la gente online</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#EEF2FF;">👁️</div>
+              <div class="metric-badge badge-up">↑ 156%</div>
+            </div>
+            <div class="metric-num" data-count="2847" data-format="dot">0</div>
+            <div class="metric-name">Visitas mensuales</div>
+            <div class="metric-hint">↑ 156% desde que se creó la web</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#EEF2FF;">🔍</div>
+              <div class="metric-badge badge-up">↑ 67.5%</div>
+            </div>
+            <div class="metric-num" data-count="1923" data-format="dot">0</div>
+            <div class="metric-name">Sesiones desde Google</div>
+            <div class="metric-hint">67.5% del tráfico total proviene de búsquedas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#ECFDF5;">⏱️</div>
+              <div class="metric-badge badge-up">↑ 23%</div>
+            </div>
+            <div class="metric-num">2m 34s</div>
+            <div class="metric-name">Tiempo medio en web</div>
+            <div class="metric-hint">Los clientes exploran la carta y reservas</div>
+          </div>
+        </div>
+
+        <!-- Line Chart -->
+        <div class="chart-card" style="margin-bottom:14px;">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Evolución de visitas mensuales</div>
+              <div class="chart-sub">Enero → Junio 2025</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#6366F1"></div>Visitas</div>
+            </div>
+          </div>
+          <svg class="chart" viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6366F1" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <line x1="60" y1="10" x2="660" y2="10" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="40" x2="660" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="70" x2="660" y2="70" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="100" x2="660" y2="100" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="130" x2="660" y2="130" stroke="#F3F4F6" stroke-width="1"/>
+            <!-- Y Labels -->
+            <text x="52" y="13" font-size="9" fill="#9CA3AF" text-anchor="end">3K</text>
+            <text x="52" y="43" font-size="9" fill="#9CA3AF" text-anchor="end">2K</text>
+            <text x="52" y="73" font-size="9" fill="#9CA3AF" text-anchor="end">1.5K</text>
+            <text x="52" y="103" font-size="9" fill="#9CA3AF" text-anchor="end">800</text>
+            <text x="52" y="133" font-size="9" fill="#9CA3AF" text-anchor="end">0</text>
+            <!-- X Labels -->
+            <text x="120" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">Ene</text>
+            <text x="220" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">Feb</text>
+            <text x="320" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">Mar</text>
+            <text x="420" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">Abr</text>
+            <text x="520" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">May</text>
+            <text x="620" y="144" font-size="9" fill="#9CA3AF" text-anchor="middle">Jun</text>
+            <!-- Data: 420→580→890→1240→1890→2847 (range 0-3000, canvas 130→10) -->
+            <!-- y = 130 - (val/3000)*120 -->
+            <!-- 420→113 580→107 890→94 1240→80 1890→54 2847→16 -->
+            <path d="M120,113 L220,107 L320,94 L420,80 L520,54 L620,16 L620,130 L120,130 Z" fill="url(#visitGrad)"/>
+            <path d="M120,113 L220,107 L320,94 L420,80 L520,54 L620,16" stroke="#6366F1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dots -->
+            <circle cx="120" cy="113" r="4" fill="#fff" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="220" cy="107" r="4" fill="#fff" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="320" cy="94" r="4" fill="#fff" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="420" cy="80" r="4" fill="#fff" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="520" cy="54" r="4" fill="#fff" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="620" cy="16" r="5" fill="#6366F1" stroke="#fff" stroke-width="2"/>
+            <!-- Tooltip on last point -->
+            <rect x="590" y="0" width="54" height="18" rx="4" fill="#6366F1"/>
+            <text x="617" y="12" font-size="9" fill="white" text-anchor="middle" font-weight="700">2.847 ✓</text>
+          </svg>
+        </div>
+
+        <!-- Traffic Sources -->
+        <div class="traffic-sources">
+          <div class="traffic-title">Origen del tráfico</div>
+          <div class="source-row">
+            <div class="source-label">🔍 Google</div>
+            <div class="source-bar-wrap"><div class="source-bar" style="width:0%;background:#6366F1;" data-width="67.5%"></div></div>
+            <div class="source-pct">67.5%</div>
+            <div class="source-num">1.923</div>
+          </div>
+          <div class="source-row">
+            <div class="source-label">📱 Redes sociales</div>
+            <div class="source-bar-wrap"><div class="source-bar" style="width:0%;background:#8B5CF6;" data-width="18.3%"></div></div>
+            <div class="source-pct">18.3%</div>
+            <div class="source-num">521</div>
+          </div>
+          <div class="source-row">
+            <div class="source-label">🔗 Directo</div>
+            <div class="source-bar-wrap"><div class="source-bar" style="width:0%;background:#D1D5DB;" data-width="14.2%"></div></div>
+            <div class="source-pct">14.2%</div>
+            <div class="source-num">403</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: CAPTACIÓN ── -->
+    <div id="captacion" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">🎯</span>
+          <div class="section-heading">
+            Captación de Clientes
+            <span>Formularios, contactos y conversiones</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#ECFDF5;">📋</div>
+              <div class="metric-badge badge-up">↑ 28%</div>
+            </div>
+            <div class="metric-num" data-count="47">0</div>
+            <div class="metric-name">Leads generados</div>
+            <div class="metric-hint">Formularios completados este mes</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#EEF2FF;">📊</div>
+              <div class="metric-badge badge-up">↑ 0.9pp</div>
+            </div>
+            <div class="metric-num">3.8%</div>
+            <div class="metric-name">Tasa de conversión</div>
+            <div class="metric-hint" style="color:var(--indigo);font-weight:600;">Tu web convierte el doble que la media del sector (1.8%)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#DCFCE7;">💬</div>
+              <div class="metric-badge badge-up">↑ 44%</div>
+            </div>
+            <div class="metric-num" data-count="183">0</div>
+            <div class="metric-name">Clics en WhatsApp</div>
+            <div class="metric-hint">Contacto directo desde la web</div>
+          </div>
+        </div>
+
+        <!-- Before / After -->
+        <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:10px;">Antes vs. Ahora</div>
+        <div class="before-after">
+          <div class="ba-box">
+            <div class="ba-tag">❌ Antes · Sin web</div>
+            <div class="ba-value">~3</div>
+            <div class="ba-label">clientes nuevos al mes<br/>por boca a boca</div>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box after">
+            <div class="ba-tag">✅ Ahora · Con web + IA</div>
+            <div class="ba-value">47</div>
+            <div class="ba-label">clientes contactados<br/>sólo este mes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: ECONÓMICO ── -->
+    <div id="economico" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">💶</span>
+          <div class="section-heading">
+            Impacto Económico
+            <span>Ingresos generados y retorno de la inversión</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#ECFDF5;">💰</div>
+              <div class="metric-badge badge-up">↑ 18%</div>
+            </div>
+            <div class="metric-num" style="font-size:1.4rem;" data-count="8240" data-prefix="€" data-format="euro">€0</div>
+            <div class="metric-name">Ingresos estimados</div>
+            <div class="metric-hint">Atribuidos a la web este mes</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#EEF2FF;">🧾</div>
+              <div class="metric-badge badge-up">Estable</div>
+            </div>
+            <div class="metric-num">€175</div>
+            <div class="metric-name">Ticket medio por cliente</div>
+            <div class="metric-hint">Gasto medio por reserva o visita</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#FFFBEB;">📈</div>
+              <div class="metric-badge badge-up">↑ Récord</div>
+            </div>
+            <div class="metric-num" style="color:#D97706;">680%</div>
+            <div class="metric-name">ROI estimado</div>
+            <div class="metric-hint" style="color:var(--green);font-weight:600;">Por cada euro invertido, generas €7.80 en ingresos</div>
+          </div>
+        </div>
+
+        <!-- ROI Bar -->
+        <div class="roi-bar-wrap">
+          <div class="roi-top">
+            <div class="roi-label">Retorno total de la inversión</div>
+            <div class="roi-pct">680%</div>
+          </div>
+          <div class="roi-track">
+            <div class="roi-fill" data-width="88%"></div>
+          </div>
+          <div class="roi-caption">
+            <strong>€8.240 generados</strong> / €1.050 invertidos ·
+            <strong>€1 invertido → €7.80 generados</strong>
+          </div>
+        </div>
+
+        <!-- Bar Chart - Revenue -->
+        <div class="chart-card" style="margin-top:14px;">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Ingresos atribuidos por mes</div>
+              <div class="chart-sub">Enero → Junio 2025 (€)</div>
+            </div>
+          </div>
+          <svg class="chart" viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid -->
+            <line x1="60" y1="10" x2="660" y2="10" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="35" x2="660" y2="35" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="60" x2="660" y2="60" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="85" x2="660" y2="85" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="60" y1="105" x2="660" y2="105" stroke="#F3F4F6" stroke-width="1"/>
+            <!-- Y labels -->
+            <text x="52" y="13" font-size="9" fill="#9CA3AF" text-anchor="end">€9K</text>
+            <text x="52" y="38" font-size="9" fill="#9CA3AF" text-anchor="end">€6K</text>
+            <text x="52" y="63" font-size="9" fill="#9CA3AF" text-anchor="end">€4K</text>
+            <text x="52" y="88" font-size="9" fill="#9CA3AF" text-anchor="end">€2K</text>
+            <!-- Bars: val/9000*95, top = 105-h -->
+            <!-- 1200→13, 2100→22, 3400→36, 5100→54, 6800→72, 8240→87 -->
+            <!-- x positions: 90,190,290,390,490,590, width=60 -->
+            <rect x="90" y="92" width="60" height="13" rx="4" fill="#D1FAE5"/>
+            <rect x="190" y="83" width="60" height="22" rx="4" fill="#A7F3D0"/>
+            <rect x="290" y="69" width="60" height="36" rx="4" fill="#6EE7B7"/>
+            <rect x="390" y="51" width="60" height="54" rx="4" fill="#34D399"/>
+            <rect x="490" y="33" width="60" height="72" rx="4" fill="#10B981"/>
+            <rect x="590" y="18" width="60" height="87" rx="4" fill="#059669"/>
+            <!-- Value labels -->
+            <text x="120" y="88" font-size="8" fill="#065F46" text-anchor="middle" font-weight="600">€1.2K</text>
+            <text x="220" y="79" font-size="8" fill="#065F46" text-anchor="middle" font-weight="600">€2.1K</text>
+            <text x="320" y="65" font-size="8" fill="#065F46" text-anchor="middle" font-weight="600">€3.4K</text>
+            <text x="420" y="47" font-size="8" fill="#065F46" text-anchor="middle" font-weight="600">€5.1K</text>
+            <text x="520" y="29" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">€6.8K</text>
+            <text x="620" y="14" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">€8.2K</text>
+            <!-- X labels -->
+            <text x="120" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">Ene</text>
+            <text x="220" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">Feb</text>
+            <text x="320" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">Mar</text>
+            <text x="420" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">Abr</text>
+            <text x="520" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">May</text>
+            <text x="620" y="116" font-size="9" fill="#9CA3AF" text-anchor="middle">Jun</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: IA ── -->
+    <div id="ia" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">🤖</span>
+          <div class="section-heading">
+            Automatización con Inteligencia Artificial
+            <span>Tu asistente trabaja 24/7 sin descanso</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#F5F3FF;">💬</div>
+              <div class="metric-badge badge-up">↑ 41%</div>
+            </div>
+            <div class="metric-num" data-count="312">0</div>
+            <div class="metric-name">Conversaciones gestionadas</div>
+            <div class="metric-hint">Atendidas automáticamente por la IA</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#ECFDF5;">🎯</div>
+              <div class="metric-badge badge-up">↑ 12%</div>
+            </div>
+            <div class="metric-num" data-count="28">0</div>
+            <div class="metric-name">Leads generados por IA</div>
+            <div class="metric-hint">Captados automáticamente este mes</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#FEF3C7;">⏳</div>
+              <div class="metric-badge badge-up">Ahorro</div>
+            </div>
+            <div class="metric-num">38h</div>
+            <div class="metric-name">Tiempo ahorrado al mes</div>
+            <div class="metric-hint" style="color:var(--amber);font-weight:600;">Equivalente a casi una semana laboral de trabajo</div>
+          </div>
+        </div>
+
+        <!-- Chat Feed -->
+        <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:10px;">Últimas conversaciones del chatbot</div>
+        <div class="chat-feed">
+          <div class="chat-row">
+            <div class="chat-avatar">MG</div>
+            <div class="chat-body">
+              <div class="chat-name">María G.</div>
+              <div class="chat-msg">¿Tenéis mesa para 4 el sábado por la noche?</div>
+            </div>
+            <div class="chat-right">
+              <div class="chat-status status-ok">✅ Reserva confirmada</div>
+              <div class="chat-time">hace 12 min</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar" style="background:linear-gradient(135deg,#10B981,#059669);">CM</div>
+            <div class="chat-body">
+              <div class="chat-name">Carlos M.</div>
+              <div class="chat-msg">¿Cuál es vuestro horario de apertura?</div>
+            </div>
+            <div class="chat-right">
+              <div class="chat-status status-ok">✅ Info enviada</div>
+              <div class="chat-time">hace 34 min</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">AP</div>
+            <div class="chat-body">
+              <div class="chat-name">Ana P.</div>
+              <div class="chat-msg">¿Cuánto cuesta el menú del día?</div>
+            </div>
+            <div class="chat-right">
+              <div class="chat-status status-ok">✅ Info enviada</div>
+              <div class="chat-time">hace 1h</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar" style="background:linear-gradient(135deg,#6B7280,#4B5563);">RF</div>
+            <div class="chat-body">
+              <div class="chat-name">Roberto F.</div>
+              <div class="chat-msg">¿Aceptáis reservas para grupos grandes de empresa?</div>
+            </div>
+            <div class="chat-right">
+              <div class="chat-status status-human">🔄 Derivado a humano</div>
+              <div class="chat-time">hace 2h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: REPUTACIÓN ── -->
+    <div id="reputacion" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">⭐</span>
+          <div class="section-heading">
+            Reputación Online
+            <span>Más reseñas = más confianza = más clientes</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#FFFBEB;">⭐</div>
+              <div class="metric-badge badge-up">↑ 133%</div>
+            </div>
+            <div class="metric-num" data-count="14">0</div>
+            <div class="metric-name">Reseñas nuevas este mes</div>
+            <div class="metric-hint">↑ 133% vs antes de tener web</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#FFFBEB;">🏆</div>
+              <div class="metric-badge badge-up">+0.5★</div>
+            </div>
+            <div class="metric-num" style="color:#D97706;">4.7</div>
+            <div class="metric-name">Valoración en Google</div>
+            <div class="metric-hint">Era 4.2 hace sólo 6 meses</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-row">
+              <div class="metric-icon-wrap" style="background:#ECFDF5;">💡</div>
+              <div class="metric-badge badge-up">Excelente</div>
+            </div>
+            <div class="metric-num" style="color:var(--green);">89%</div>
+            <div class="metric-name">Engagement con reseñas</div>
+            <div class="metric-hint">De las reseñas tienen respuesta oficial</div>
+          </div>
+        </div>
+
+        <!-- Star Rating Block -->
+        <div class="rating-block">
+          <div class="rating-big">
+            <div class="rating-number">4.7</div>
+            <div class="stars-row">
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star half">★</span>
+            </div>
+            <div class="rating-before">Google Reviews<br/>127 reseñas</div>
+          </div>
+          <div class="rating-progress">
+            <div class="rp-title">Evolución de valoración</div>
+            <div class="rp-evolution">
+              <div class="rp-old">4.2</div>
+              <div class="rp-arrow">→</div>
+              <div class="rp-new">4.7</div>
+              <div class="rp-badge">+0.5 ★</div>
+            </div>
+            <div class="rp-caption">En los últimos 6 meses, tu valoración ha mejorado un <strong>+12%</strong>. Aparecer mejor en Google te trae más clientes de forma orgánica.</div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div style="font-size:.78rem;font-weight:700;color:#374151;margin:16px 0 10px;">Últimas reseñas recibidas</div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);">LM</div>
+              <div>
+                <div class="review-name">Laura Moreno</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="review-text">"Encontré el restaurante en Google y me alegré mucho de haberlo hecho. La carta online es preciosa y la reserva por WhatsApp fue rapidísima."</div>
+            <div class="review-date">Hace 3 días · Google</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#10B981,#059669);">JR</div>
+              <div>
+                <div class="review-name">Javier Rodríguez</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="review-text">"El asistente online me contestó al instante un domingo. ¡Reservé mesa para 8 personas sin llamar a nadie! Muy cómodo."</div>
+            <div class="review-date">Hace 5 días · Google</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">CS</div>
+              <div>
+                <div class="review-name">Carmen Soria</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="review-text">"La web está muy bien hecha, encontré toda la info que necesitaba. Fui con mi familia y todo perfecto. Los vinos, extraordinarios."</div>
+            <div class="review-date">Hace 1 semana · Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 6: TIEMPO REAL ── -->
+    <div id="realtime" class="section-block">
+      <div class="card card-pad">
+        <div class="section-title">
+          <span class="section-icon">🟢</span>
+          <div class="section-heading">
+            En este momento
+            <span>Actividad en tiempo real en tu web</span>
+          </div>
+        </div>
+
+        <!-- Live hero -->
+        <div class="live-hero">
+          <div>
+            <div class="live-count" id="live-count">3</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="pulse-dot"></span>
+              <div class="live-text">personas visitando tu web ahora mismo</div>
+            </div>
+            <div class="live-sub" style="color:#6EE7B7;font-size:.68rem;margin-top:4px;">Actualizado en tiempo real · Última actividad hace 43 segundos</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:10px;">Últimos contactos recibidos</div>
+            <div class="contact-feed">
+              <div class="contact-row">
+                <div class="contact-type" style="background:#EEF2FF;">📋</div>
+                <div class="contact-info">
+                  <div class="contact-name">Pedro Sánchez</div>
+                  <div class="contact-preview">"Me interesa reservar para una ocasión especial..."</div>
+                </div>
+                <div class="contact-channel ch-form">Formulario</div>
+                <div class="contact-time">hace 8 min</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-type" style="background:#DCFCE7;">💬</div>
+                <div class="contact-info">
+                  <div class="contact-name">Laura Martín</div>
+                  <div class="contact-preview">"Hola, ¿tenéis disponibilidad para mañana..."</div>
+                </div>
+                <div class="contact-channel ch-wa">WhatsApp</div>
+                <div class="contact-time">hace 23 min</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-type" style="background:#F3F4F6;">📧</div>
+                <div class="contact-info">
+                  <div class="contact-name">Grupo Empresarial ABC</div>
+                  <div class="contact-preview">"Queremos organizar un evento de empresa para..."</div>
+                </div>
+                <div class="contact-channel ch-email">Email</div>
+                <div class="contact-time">hace 1h 12m</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:10px;">Últimas interacciones del chatbot</div>
+            <div class="chat-feed">
+              <div class="chat-row" style="background:#fff;">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,var(--indigo),var(--purple));width:28px;height:28px;font-size:.6rem;">PL</div>
+                <div class="chat-body">
+                  <div class="chat-name" style="font-size:.7rem;">Paula López</div>
+                  <div class="chat-msg">"¿Hay opciones sin gluten?"</div>
+                </div>
+                <div class="chat-right">
+                  <div class="chat-status status-ok" style="font-size:.58rem;">✅ Respondido</div>
+                  <div class="chat-time">hace 5 min</div>
+                </div>
+              </div>
+              <div class="chat-row" style="background:#fff;">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,#10B981,#059669);width:28px;height:28px;font-size:.6rem;">MH</div>
+                <div class="chat-body">
+                  <div class="chat-name" style="font-size:.7rem;">Miguel H.</div>
+                  <div class="chat-msg">"¿Puedo aparcar cerca?"</div>
+                </div>
+                <div class="chat-right">
+                  <div class="chat-status status-ok" style="font-size:.58rem;">✅ Respondido</div>
+                  <div class="chat-time">hace 18 min</div>
+                </div>
+              </div>
+              <div class="chat-row" style="background:#fff;">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);width:28px;height:28px;font-size:.6rem;">SV</div>
+                <div class="chat-body">
+                  <div class="chat-name" style="font-size:.7rem;">Sara V.</div>
+                  <div class="chat-msg">"¿Hacéis menú infantil?"</div>
+                </div>
+                <div class="chat-right">
+                  <div class="chat-status status-ok" style="font-size:.58rem;">✅ Respondido</div>
+                  <div class="chat-time">hace 41 min</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer timestamp -->
+    <div class="content-footer">
+      <span>Datos actualizados: hoy a las 14:32 · Periodo: Junio 2025</span>
+      <span>Informe generado por Nbula · nbula.io</span>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ─── Count-up animation ─── */
+function countUp(el){
+  const target = parseInt(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const fmt = el.dataset.format;
+  const duration = 1400;
+  let start = null;
+  const step = ts => {
+    if(!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = Math.floor(ease * target);
+    if(fmt === 'euro'){
+      el.textContent = '€' + val.toLocaleString('es-ES');
+    } else if(fmt === 'dot'){
+      el.textContent = val.toLocaleString('es-ES');
+    } else {
+      el.textContent = prefix + val + suffix;
+    }
+    if(p < 1) requestAnimationFrame(step);
+    else {
+      if(fmt === 'euro') el.textContent = '€' + target.toLocaleString('es-ES');
+      else if(fmt === 'dot') el.textContent = target.toLocaleString('es-ES');
+      else el.textContent = prefix + target + suffix;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+/* ─── Intersection Observer ─── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    if(el.dataset.count) countUp(el);
+    if(el.dataset.width){
+      setTimeout(()=>{ el.style.width = el.dataset.width; }, 100);
+    }
+    io.unobserve(el);
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('[data-count],[data-width]').forEach(el => io.observe(el));
+
+/* ─── ROI fill ─── */
+const roiFill = document.querySelector('.roi-fill');
+if(roiFill){
+  const roiIo = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting){
+      setTimeout(()=>{ roiFill.style.width = roiFill.dataset.width; }, 200);
+      roiIo.disconnect();
+    }
+  },{threshold:.5});
+  roiIo.observe(roiFill);
+}
+
+/* ─── Scrollspy ─── */
+const sections = document.querySelectorAll('.section-block[id]');
+const navItems = document.querySelectorAll('.nav-item[href]');
+const content = document.querySelector('.content');
+
+content.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 80;
+    if(content.scrollTop >= top) current = s.id;
+  });
+  navItems.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+navItems.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if(target) content.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+  });
+});
+
+/* ─── Live counter simulation ─── */
+function updateLive(){
+  const el = document.getElementById('live-count');
+  if(!el) return;
+  const v = Math.floor(Math.random() * 4) + 2;
+  el.textContent = v;
+}
+setInterval(updateLive, 8000);
+</script>
+</body>
+</html>

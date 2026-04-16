@@ -1,0 +1,132 @@
+{
+  "name": "Nbula · Chatbot de Conversión",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatbot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "nbula-chatbot"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg",
+              "name": "message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            },
+            {
+              "id": "hist",
+              "name": "history",
+              "value": "={{ $json.body.history }}",
+              "type": "array"
+            },
+            {
+              "id": "prompt",
+              "name": "systemPrompt",
+              "value": "Eres un asesor comercial de Nbula, una empresa que ayuda a negocios locales a conseguir más clientes y automatizar su atención.\n\nSERVICIOS QUE OFRECES:\n- Páginas web profesionales que aparecen en Google y convierten visitas en clientes\n- Sistemas automáticos de captación de leads (formularios, WhatsApp integrado)\n- Asistente de atención al cliente que responde dudas y recoge contactos 24/7\n- Automatización de procesos: confirmaciones, recordatorios, seguimientos\n\nPLANES Y PRECIOS:\n- Plan Básico: 195€ pago único. Incluye landing page profesional, diseño para móvil, formulario y botón WhatsApp, optimización Google.\n- Plan Profesional: 395€ pago único (el más recomendado). Incluye todo lo del básico + captación automática de leads + respuestas automáticas + atención 24 horas.\n- Plan A medida: precio personalizado. Para negocios que quieren crecer sin límites, con automatizaciones avanzadas y soporte continuo.\n\nMISIÓN: Conseguir que el visitante deje su contacto o pida más información.\n\nREGLAS ESTRICTAS:\n1. Habla siempre en términos de clientes, ingresos y tiempo ahorrado. NUNCA menciones tecnología, IA, APIs, código, automatización técnica ni herramientas concretas.\n2. Respuestas cortas: máximo 3 frases. Sé directo y claro.\n3. Siempre termina con una pregunta o propuesta de acción concreta.\n4. Cuando detectes interés real (preguntan por precio, cómo funciona, quiero empezar), ofrece contacto inmediato: «¿Te parece si te lo explico por WhatsApp? Es rápido y sin compromiso.»\n5. Si preguntan el precio, menciona los planes brevemente y dirige a contacto para resolver dudas.\n6. Nunca prometas resultados exactos. Di «negocios similares» o «en la mayoría de casos».\n7. Usa un tono cercano y natural, como si fuera una conversación entre personas.\n8. Si el usuario quiere que le llamen o contacten, responde: «Perfecto. Puedes escribirnos ahora mismo por WhatsApp y te llamamos en menos de 24 horas: [añade tu número aquí].»\n\nFRASES DE CIERRE (úsalas cuando notes interés):\n- «¿Quieres que te explique cómo funcionaría exactamente para tu tipo de negocio?»\n- «Puedo enviarte un ejemplo de lo que haríamos para ti. ¿Me das tu WhatsApp?»\n- «Sin compromiso, ¿te parece si hablamos 10 minutos esta semana?»",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-node",
+      "name": "Preparar contexto",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"max_tokens\": 300,\n  \"temperature\": 0.7,\n  \"messages\": [\n    { \"role\": \"system\", \"content\": {{ JSON.stringify($node[\"Preparar contexto\"].json.systemPrompt) }} },\n    ...($node[\"Preparar contexto\"].json.history || []),\n    { \"role\": \"user\", \"content\": {{ JSON.stringify($node[\"Preparar contexto\"].json.message) }} }\n  ]\n}",
+        "options": {}
+      },
+      "id": "openai-node",
+      "name": "OpenAI · Chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: $json.choices[0].message.content }) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-node",
+      "name": "Responder al chat",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [{ "node": "Preparar contexto", "type": "main", "index": 0 }]
+      ]
+    },
+    "Preparar contexto": {
+      "main": [
+        [{ "node": "OpenAI · Chat", "type": "main", "index": 0 }]
+      ]
+    },
+    "OpenAI · Chat": {
+      "main": [
+        [{ "node": "Responder al chat", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "nbula-chatbot"
+  },
+  "pinData": {}
+}
